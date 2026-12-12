@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Studio — Editorial-Grade Agent Skills for Claude Code, Cursor & Codex</title>
+  <meta name="description" content="Zero-API-cost, publication-grade AI Agent Skills for Claude Code, Cursor, Codex & Antigravity. Interactive Pitch Decks & Product Release Hubs — try live in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F5F1E8;
+      --bg-surface: #FDFBF7;
+      --bg-subtle: #ECE7DC;
+      --bg-ink: #131519;
+      --bg-ink-surface: #1B1F27;
+      --ink-primary: #141518;
+      --ink-secondary: #4E535E;
+      --ink-muted: #767B86;
+      --rule: rgba(20, 21, 24, 0.13);
+      --rule-strong: rgba(20, 21, 24, 0.28);
+      --accent-veridian: #125B47;
+      --accent-veridian-hover: #0D4737;
+      --accent-veridian-soft: rgba(18, 91, 71, 0.09);
+      --accent-veridian-border: rgba(18, 91, 71, 0.26);
+      --accent-ochre: #B67422;
+      --accent-ochre-soft: rgba(182, 116, 34, 0.11);
+      --accent-terracotta: #B84A2C;
+      --accent-terracotta-soft: rgba(184, 74, 44, 0.10);
+      --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Songti SC', 'Noto Serif SC', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+      --max-w: 1200px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-paper: 0 1px 2px rgba(20, 21, 24, 0.04), 0 14px 36px rgba(20, 21, 24, 0.06);
+      --shadow-dark: 0 22px 54px rgba(10, 12, 16, 0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-paper); color: var(--ink-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; max-width: 100%; overflow-x: clip; }
+    body { background: var(--bg-paper); color: var(--ink-primary); line-height: 1.58; max-width: 100%; overflow-x: clip; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Subtle Editorial Grid Background */
+    .paper-grid {
+      background-image:
+        linear-gradient(to right, rgba(20, 21, 24, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 21, 24, 0.032) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+
+    /* Sticky Masthead */
+    .masthead {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(245, 241, 232, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 66px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 4px;
+      background: var(--bg-ink); color: var(--bg-surface);
+      display: grid; place-items: center;
+    }
+    .brand-name { font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+    .brand-edition {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--ink-muted); padding-left: 10px; border-left: 1px solid var(--rule-strong);
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink-primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    /* Bilingual Switcher */
+    .lang-switch {
+      display: inline-flex; align-items: center; padding: 2px;
+      background: var(--bg-subtle); border: 1px solid var(--rule-strong); border-radius: 4px;
+      font-family: var(--font-mono); font-size: 11.5px;
+    }
+    .lang-btn {
+      appearance: none; border: none; background: transparent; color: var(--ink-secondary);
+      padding: 5px 10px; border-radius: 3px; font-weight: 500; transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: var(--bg-ink); color: var(--bg-surface); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 600;
+      padding: 10px 18px; border: 1px solid transparent; transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent-veridian); color: #FDFBF7; border-color: var(--accent-veridian); }
+    .btn-primary:hover { background: var(--accent-veridian-hover); border-color: var(--accent-veridian-hover); transform: translateY(-1px); }
+    .btn-dark { background: var(--bg-ink); color: #FDFBF7; border-color: var(--bg-ink); }
+    .btn-dark:hover { background: #262A33; transform: translateY(-1px); }
+    .btn-outline { background: var(--bg-surface); color: var(--ink-primary); border-color: var(--rule-strong); }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: var(--ink-primary); }
+    .btn-sm { padding: 7px 13px; font-size: 12.5px; }
+
+    /* Hero Section */
+    .hero { padding: 64px 0 56px; border-bottom: 1px solid var(--rule); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 7.5fr) minmax(0, 4.5fr); gap: 44px; align-items: end; }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent-veridian); background: var(--accent-veridian-soft); border: 1px solid var(--accent-veridian-border);
+      padding: 6px 12px; border-radius: 3px; margin-bottom: 22px;
+    }
+    .hero-title {
+      font-family: var(--font-serif); font-size: clamp(38px, 5vw, 62px); font-weight: 500;
+      line-height: 1.05; letter-spacing: -0.03em; color: var(--ink-primary);
+    }
+    .hero-title em { font-style: italic; color: var(--accent-veridian); }
+    .hero-lead {
+      font-size: 17px; line-height: 1.62; color: var(--ink-secondary);
+      max-width: 640px; margin-top: 20px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+    .hero-ledger {
+      background: var(--bg-surface); border: 1px solid var(--rule-strong); border-top: 3px solid var(--accent-veridian);
+      border-radius: var(--radius-sm); padding: 22px 24px; box-shadow: var(--shadow-paper);
+    }
+    .ledger-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink-muted); padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+    }
+    .ledger-item {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 13px 0; border-bottom: 1px solid var(--rule);
+    }
+    .ledger-item:last-of-type { border-bottom: none; padding-bottom: 4px; }
+    .ledger-k { font-size: 13px; font-weight: 600; color: var(--ink-primary); }
+    .ledger-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .ledger-v { font-family: var(--font-serif); font-size: 28px; font-weight: 500; color: var(--ink-primary); letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+    .ledger-v.accent { color: var(--accent-veridian); }
+
+    /* Agent Compatibility Strip */
+    .compat-strip { border-bottom: 1px solid var(--rule); background: var(--bg-surface); }
+    .compat-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 0;
+    }
+    .compat-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
+    .compat-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .compat-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-primary);
+      background: var(--bg-paper); border: 1px solid var(--rule); padding: 5px 11px; border-radius: 3px;
+    }
+
+    /* Section Header */
+    .section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+    .section-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase;
+      color: var(--accent-veridian); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-serif); font-size: clamp(30px, 3.6vw, 44px); font-weight: 500;
+      line-height: 1.1; letter-spacing: -0.025em; color: var(--ink-primary);
+    }
+    .section-sub { font-size: 15.5px; color: var(--ink-secondary); max-width: 560px; margin-top: 10px; }
+
+    /* Interactive Demo Theater Shells */
+    .demo-block { margin-bottom: 52px; }
+    .demo-block:last-child { margin-bottom: 0; }
+    .demo-meta-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 14px;
+    }
+    .demo-title-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .demo-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--accent-veridian); background: var(--accent-veridian-soft); padding: 3px 8px; border-radius: 3px; }
+    .demo-heading { font-family: var(--font-serif); font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+    .demo-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); }
+
+    .browser-frame {
+      background: #14171D; border: 1px solid var(--rule-strong); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-dark);
+    }
+    .browser-chrome {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 16px; background: #1B1F27; border-bottom: 1px solid rgba(255,255,255,0.09);
+      color: #D7DCE5;
+    }
+    .chrome-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .window-dots { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .window-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+    .chrome-url {
+      font-family: var(--font-mono); font-size: 11.5px; color: #9BA4B5;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      padding: 4px 10px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chrome-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ctrl-pill {
+      appearance: none; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
+      color: #D0D6E0; border-radius: 4px; padding: 5px 10px; font-family: var(--font-mono); font-size: 11px;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+    }
+    .ctrl-pill:hover { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+    .ctrl-pill.active { background: #125B47; border-color: #269B7B; color: #FFFFFF; }
+    .ctrl-pill-light {
+      appearance: none; border: 1px solid var(--rule-strong); background: var(--bg-surface);
+      color: var(--ink-secondary); border-radius: 4px; padding: 6px 12px; font-family: var(--font-mono); font-size: 11.5px;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+    }
+    .ctrl-pill-light:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
+    .ctrl-pill-light.active { background: var(--bg-ink); color: var(--bg-surface); border-color: var(--bg-ink); }
+
+    /* ============================================================
+       LIVE DEMO 1: FOLIO PITCH DECK (TRUE 16:9 SCALED STAGE)
+       ============================================================ */
+    .folio-theater {
+      position: relative; background: #101318; padding: 24px 24px 18px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .folio-stage-outer {
+      width: 100%; max-width: 1040px; aspect-ratio: 16 / 9; position: relative;
+      overflow: hidden; border-radius: 4px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      background: var(--f-canvas);
+    }
+    .folio-stage-outer.grid-open { aspect-ratio: auto; overflow: visible; box-shadow: none; background: transparent; }
+
+    /* Folio Themes scoped inside demo */
+    .folio-demo-root,
+    .folio-demo-root[data-folio-theme="ivory-monograph"] {
+      --f-canvas: #F6F3EC; --f-surface: #FDFBF7; --f-subtle: #EFECE3;
+      --f-ink: #141518; --f-ink2: #535863; --f-muted: #7C808A;
+      --f-rule: rgba(20, 21, 24, 0.13); --f-rule-strong: rgba(20, 21, 24, 0.28);
+      --f-acc: #125B47; --f-acc-soft: rgba(18, 91, 71, 0.10);
+      --f-acc2: #B67422; --f-acc2-soft: rgba(182, 116, 34, 0.12);
+      --f-neg: #A63A32;
+    }
+    .folio-demo-root[data-folio-theme="obsidian-ledger"] {
+      --f-canvas: #0E1014; --f-surface: #151820; --f-subtle: #1C202A;
+      --f-ink: #F2EFE9; --f-ink2: #A1A6B2; --f-muted: #6F7584;
+      --f-rule: rgba(242, 239, 233, 0.12); --f-rule-strong: rgba(242, 239, 233, 0.25);
+      --f-acc: #D4A459; --f-acc-soft: rgba(212, 164, 89, 0.14);
+      --f-acc2: #34B38A; --f-acc2-soft: rgba(52, 179, 138, 0.13);
+      --f-neg: #E06259;
+    }
+    .folio-demo-root[data-folio-theme="stone-terracotta"] {
+      --f-canvas: #F2EFEA; --f-surface: #FAF8F5; --f-subtle: #EAE5DC;
+      --f-ink: #191A1C; --f-ink2: #5B5954; --f-muted: #827F78;
+      --f-rule: rgba(25, 26, 28, 0.13); --f-rule-strong: rgba(25, 26, 28, 0.28);
+      --f-acc: #B84A2C; --f-acc-soft: rgba(184, 74, 44, 0.10);
+      --f-acc2: #25486B; --f-acc2-soft: rgba(37, 72, 107, 0.11);
+      --f-neg: #9B3636;
+    }
+
+    .folio-logical-stage {
+      width: 1200px; height: 675px; transform-origin: top left; position: absolute; top: 0; left: 0;
+      background: var(--f-canvas); color: var(--f-ink);
+    }
+    .f-slide {
+      position: absolute; inset: 0; width: 1200px; height: 675px;
+      padding: 32px 48px 26px; display: none; flex-direction: column; overflow: hidden;
+      background: var(--f-canvas); color: var(--f-ink);
+    }
+    .f-slide.active { display: flex; }
+    .f-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; border-bottom: 1px solid var(--f-rule);
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f-muted);
+    }
+    .f-bar strong { color: var(--f-ink); font-weight: 600; }
+    .f-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 16px 0 18px; }
+    .f-h { font-family: var(--font-serif); font-size: 31px; font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; color: var(--f-ink); max-width: 820px; }
+    .f-h em { font-style: italic; color: var(--f-acc); }
+    .f-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--f-acc);
+      background: var(--f-acc-soft); border: 1px solid var(--f-rule-strong); padding: 5px 10px; border-radius: 3px; white-space: nowrap;
+    }
+    .f-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; flex: 1; min-height: 0; }
+    .f-panel {
+      background: var(--f-surface); border: 1px solid var(--f-rule); border-radius: 4px;
+      padding: 18px 20px; display: flex; flex-direction: column; min-height: 0;
+    }
+    .f-panel-top { border-top: 2.5px solid var(--f-acc); }
+    .f-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f-muted); margin-bottom: 8px; }
+    .f-row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--f-rule); }
+    .f-row:last-child { border-bottom: none; }
+    .f-row-l { font-size: 13px; color: var(--f-ink2); font-weight: 500; }
+    .f-row-m { font-family: var(--font-mono); font-size: 10px; color: var(--f-muted); margin-top: 2px; }
+    .f-row-v { font-family: var(--font-serif); font-size: 25px; font-weight: 500; color: var(--f-ink); }
+    .f-foot {
+      margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--f-rule);
+      display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--f-muted);
+    }
+
+    /* Overview Grid inside Demo 1 */
+    .folio-grid-view {
+      display: none; width: 100%; max-width: 1040px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .folio-grid-view.open { display: grid; }
+    .folio-thumb-card {
+      background: var(--f-surface); border: 1px solid rgba(255,255,255,0.16); border-radius: 6px;
+      overflow: hidden; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+      text-align: left; padding: 0;
+    }
+    .folio-thumb-card:hover { transform: translateY(-2px); border-color: #2DD4BF; }
+    .folio-thumb-card.current { border-color: #2DD4BF; box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.25); }
+    .folio-thumb-stage { width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: var(--f-canvas); }
+    .folio-thumb-cap {
+      padding: 10px 14px; background: #1B1F27; color: #E2E8F0; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 11px;
+    }
+
+    /* Bottom HUD + Speaker Notes Drawer for Demo 1 */
+    .folio-hud-bar {
+      width: 100%; max-width: 1040px; margin-top: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .folio-dots { display: inline-flex; gap: 7px; align-items: center; }
+    .folio-dot {
+      width: 26px; height: 5px; border-radius: 2px; border: none;
+      background: rgba(255,255,255,0.18); transition: background 0.15s ease;
+    }
+    .folio-dot.active { background: #2DD4BF; }
+    .folio-notes-box {
+      display: none; width: 100%; max-width: 1040px; margin-top: 12px;
+      background: #1A1E27; border: 1px solid rgba(255,255,255,0.12); border-left: 3px solid #2DD4BF;
+      border-radius: 4px; padding: 14px 18px; color: #D7DCE5;
+    }
+    .folio-notes-box.open { display: block; }
+    .folio-notes-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #2DD4BF; margin-bottom: 5px; }
+    .folio-notes-text { font-size: 13.5px; line-height: 1.55; color: #CFD6E2; }
+
+    /* ============================================================
+       LIVE DEMO 2: CHRONICLE RELEASE HUB (3 INTERACTIVE MODES)
+       ============================================================ */
+    .chronicle-body { padding: 26px; transition: background 0.2s ease, color 0.2s ease; }
+    .chronicle-panel { display: none; }
+    .chronicle-panel.active { display: block; }
+
+    /* Mode A: Alabaster Press Roadmap */
+    .c-alabaster { background: #FAF9F6; color: #14161A; }
+    .c-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+    .c-eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 6px; }
+    .c-title { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+    .c-stat-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #FFFFFF; border: 1px solid #E5E1D8; border-radius: 6px; padding: 9px 14px;
+      font-family: var(--font-mono); font-size: 12px; color: #14161A;
+    }
+    .c-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .c-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .c-pill {
+      appearance: none; background: #FFFFFF; border: 1px solid #D8D3C8; color: #484E5A;
+      border-radius: 4px; padding: 6px 12px; font-size: 12.5px; font-weight: 500; transition: all 0.15s ease;
+    }
+    .c-pill:hover { border-color: #1D4ED8; color: #1D4ED8; }
+    .c-pill.active { background: rgba(29, 78, 216, 0.09); border-color: #1D4ED8; color: #1D4ED8; font-weight: 600; }
+
+    .roadmap-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .roadmap-col { background: #F3F1EC; border: 1px solid #E5E1D8; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .roadmap-col-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #14161A; padding-bottom: 4px; }
+    .roadmap-col-head span.meta { font-family: var(--font-mono); font-size: 10.5px; color: #727988; font-weight: 500; }
+    .r-card {
+      background: #FFFFFF; border: 1px solid #E5E1D8; border-radius: 6px; padding: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .r-card.hidden-item { display: none; }
+    .r-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 9px; }
+    .r-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 3px 7px; border-radius: 3px;
+    }
+    .r-tag.sec { background: rgba(4, 120, 87, 0.10); color: #047857; }
+    .r-tag.plat { background: rgba(29, 78, 216, 0.10); color: #1D4ED8; }
+    .r-tag.int { background: rgba(180, 83, 9, 0.10); color: #B45309; }
+    .r-tag.ana { background: rgba(3, 105, 161, 0.10); color: #0369A1; }
+    .vote-btn {
+      appearance: none; min-width: 50px; background: #FAF9F6; border: 1px solid #D8D3C8; border-radius: 5px;
+      padding: 5px 8px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #14161A;
+      transition: all 0.15s ease; flex-shrink: 0;
+    }
+    .vote-btn:hover { border-color: #1D4ED8; color: #1D4ED8; }
+    .vote-btn.voted { background: rgba(29, 78, 216, 0.10); border-color: #1D4ED8; color: #1D4ED8; }
+    .r-card h4 { font-size: 14px; font-weight: 600; line-height: 1.35; color: #14161A; margin-bottom: 6px; }
+    .r-card p { font-size: 12.5px; line-height: 1.48; color: #484E5A; }
+    .r-prog-wrap { margin-top: 11px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; color: #727988; }
+    .r-prog { flex: 1; height: 4px; background: #EAE6DC; border-radius: 2px; overflow: hidden; }
+    .r-prog > i { display: block; height: 100%; background: #047857; border-radius: 2px; }
+
+    /* Mode B: Linen Atelier Monograph (Before / After Switch) */
+    .c-linen { background: #F3EFE6; color: #1A1917; }
+    .mono-grid { display: grid; grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr); gap: 22px; align-items: stretch; }
+    .mono-toggle-wrap {
+      display: inline-flex; background: #EAE4D7; border: 1px solid #C2B7A3; border-radius: 5px; padding: 3px;
+    }
+    .mono-toggle-btn {
+      appearance: none; border: none; background: transparent; color: #4D4942;
+      padding: 6px 13px; border-radius: 4px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .mono-toggle-btn.active { background: #14532D; color: #FBF9F4; }
+    .mono-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .mono-kpi {
+      background: #FBF9F4; border: 1px solid #DDD5C5; border-radius: 6px; padding: 14px 16px;
+    }
+    .mono-kpi-lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #767065; }
+    .mono-kpi-val { font-family: var(--font-serif); font-size: 28px; font-weight: 500; color: #1A1917; margin-top: 4px; line-height: 1.08; }
+    .mono-kpi-sub { font-family: var(--font-mono); font-size: 11px; margin-top: 5px; color: #14532D; }
+    .mono-kpi-sub.before { color: #B45309; }
+    .mono-schematic {
+      background: #FBF9F4; border: 1px solid #DDD5C5; border-radius: 6px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    /* Mode C: Obsidian Telemetry Changelog */
+    .c-obsidian { background: #0B0D10; color: #F2F5F9; }
+    .obs-pill {
+      appearance: none; background: #131720; border: 1px solid #232A38; color: #A9B4C6;
+      border-radius: 4px; padding: 6px 12px; font-family: var(--font-mono); font-size: 11.5px;
+    }
+    .obs-pill:hover { border-color: #2DD4BF; color: #F2F5F9; }
+    .obs-pill.active { background: rgba(45, 212, 191, 0.13); border-color: #2DD4BF; color: #2DD4BF; }
+    .obs-feed { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+    .obs-entry {
+      display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px;
+      background: #131720; border: 1px solid #232A38; border-radius: 6px; padding: 18px;
+    }
+    .obs-entry.hidden-item { display: none; }
+    .obs-ver { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: #F2F5F9; }
+    .obs-date { font-family: var(--font-mono); font-size: 11px; color: #707D93; margin-bottom: 6px; }
+    .obs-cli {
+      margin-top: 12px; background: #090B0E; border: 1px solid #232A38; border-radius: 4px;
+      padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; color: #6EE7B7;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .copy-mini {
+      appearance: none; background: #1A1F2B; border: 1px solid #323B4E; color: #D7DCE5;
+      border-radius: 3px; padding: 3px 7px; font-family: var(--font-mono); font-size: 10px; flex-shrink: 0;
+    }
+    .copy-mini:hover { border-color: #2DD4BF; color: #2DD4BF; }
+
+    /* ============================================================
+       PRICING SECTION
+       ============================================================ */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .price-card {
+      background: var(--bg-surface); border: 1px solid var(--rule-strong); border-radius: var(--radius-md);
+      padding: 28px 26px; display: flex; flex-direction: column; position: relative;
+      box-shadow: var(--shadow-paper);
+    }
+    .price-card.featured {
+      background: var(--bg-ink); color: #F4F1EA; border-color: #2A3140;
+      box-shadow: var(--shadow-dark);
+    }
+    .price-badge {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;
+      background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--rule);
+    }
+    .price-card.featured .price-badge { background: rgba(45, 212, 191, 0.14); color: #5EEAD4; border-color: rgba(45, 212, 191, 0.35); }
+    .price-name { font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+    .price-desc { font-size: 13.5px; color: var(--ink-secondary); margin-top: 8px; line-height: 1.5; }
+    .price-card.featured .price-desc { color: #AEB6C4; }
+
+    .price-amount-wrap {
+      margin: 22px 0 18px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .price-card.featured .price-amount-wrap { border-color: rgba(255,255,255,0.12); }
+    .price-main { font-family: var(--font-serif); font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+    .price-alt { font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); }
+    .price-card.featured .price-alt { color: #8F99AB; }
+    .price-strike { text-decoration: line-through; opacity: 0.65; margin-right: 6px; }
+    .price-save {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #5EEAD4;
+      background: rgba(45, 212, 191, 0.12); padding: 2px 7px; border-radius: 3px;
+    }
+
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex: 1; }
+    .price-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.45; }
+    .price-card.featured .price-features li { color: #D7DCE5; }
+    .price-features svg { flex-shrink: 0; margin-top: 2px; color: var(--accent-veridian); }
+    .price-card.featured .price-features svg { color: #5EEAD4; }
+
+    .checkout-stack { display: flex; flex-direction: column; gap: 8px; }
+    .checkout-subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .price-card.featured .btn-primary { background: #2DD4BF; color: #0B1014; border-color: #2DD4BF; }
+    .price-card.featured .btn-primary:hover { background: #5EEAD4; border-color: #5EEAD4; }
+    .price-card.featured .btn-outline { background: rgba(255,255,255,0.06); color: #F4F1EA; border-color: rgba(255,255,255,0.2); }
+    .price-card.featured .btn-outline:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.4); }
+
+    /* Free Lead Magnet Strip */
+    .lead-banner {
+      margin-top: 28px; background: var(--bg-surface); border: 1px solid var(--rule-strong);
+      border-left: 3.5px solid var(--accent-ochre); border-radius: var(--radius-md);
+      padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .lead-banner h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 500; margin-bottom: 4px; }
+    .lead-banner p { font-size: 14px; color: var(--ink-secondary); max-width: 640px; }
+
+    /* 3-Step Workflow & Architecture Proof */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .step-card {
+      background: var(--bg-surface); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .step-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--accent-veridian); }
+    .step-card h3 { font-family: var(--font-serif); font-size: 23px; font-weight: 500; }
+    .step-card p { font-size: 14px; color: var(--ink-secondary); line-height: 1.55; }
+    .step-code {
+      margin-top: auto; background: #14171D; color: #D7DCE5; border-radius: 4px;
+      padding: 10px 12px; font-family: var(--font-mono); font-size: 11.5px; overflow-x: auto;
+    }
+
+    /* FAQ Grid */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .faq-item { background: var(--bg-surface); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 20px 22px; }
+    .faq-item h4 { font-size: 15.5px; font-weight: 600; color: var(--ink-primary); margin-bottom: 8px; }
+    .faq-item p { font-size: 13.8px; color: var(--ink-secondary); line-height: 1.56; }
+
+    /* Footer */
+    .colophon { padding: 38px 0 48px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); }
+    .colophon-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+
+    /* Checkout Preview Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(13, 16, 21, 0.62);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 480px; background: var(--bg-surface); border: 1px solid var(--rule-strong);
+      border-top: 3px solid var(--accent-veridian); border-radius: var(--radius-md); padding: 26px;
+      box-shadow: var(--shadow-dark);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-title { font-family: var(--font-serif); font-size: 24px; font-weight: 500; }
+    .modal-close { appearance: none; border: 1px solid var(--rule); background: transparent; border-radius: 4px; width: 30px; height: 30px; display: grid; place-items: center; color: var(--ink-secondary); }
+    .modal-body { font-size: 14px; color: var(--ink-secondary); line-height: 1.55; margin-bottom: 16px; }
+    .modal-code {
+      background: #14171D; color: #9EF0D8; padding: 12px 14px; border-radius: 4px;
+      font-family: var(--font-mono); font-size: 11.5px; overflow-x: auto; margin-bottom: 18px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-grid, .pricing-grid, .roadmap-cols, .mono-grid, .steps-grid, .faq-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .brand-edition { display: none; }
+      .obs-entry { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 36px 0 34px; }
+      .hero-title { font-size: 32px; line-height: 1.12; }
+      .hero-lead { font-size: 15px; }
+      .hero-cta-row .btn { width: 100%; white-space: normal; text-align: center; }
+      .eyebrow-pill { max-width: 100%; font-size: 10px; line-height: 1.35; white-space: normal; }
+      .chrome-left { width: 100%; }
+      .chrome-url { max-width: 100%; font-size: 10.5px; }
+      .section { padding: 44px 0; }
+      .section-title { font-size: 27px; }
+      .folio-theater { padding: 12px; }
+      .folio-grid-view { grid-template-columns: 1fr; }
+      .chronicle-body { padding: 14px; }
+      .mono-kpis { grid-template-columns: 1fr; }
+      .price-card { padding: 22px 18px; }
+      .checkout-subrow { grid-template-columns: 1fr; }
+      .lead-banner { padding: 20px 18px; }
+      .masthead-inner { height: 58px; }
+      .nav-actions .btn-primary { display: none; }
+    }
+  </style>
+</head>
+<body class="paper-grid">
+
+  <!-- ============================================================
+       TOP MASTHEAD
+       ============================================================ -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <path d="M13 17h8M17 13v8"/>
+          </svg>
+        </span>
+        <span class="brand-name">Skill Studio</span>
+        <span class="brand-edition" data-i18n="brandEdition">EDITION 01 · AGENT SKILLS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo-folio" data-i18n="navFolio">Live Pitch Demo</a>
+        <a href="#demo-chronicle" data-i18n="navChronicle">Live Release Hub</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing & Bundle</a>
+        <a href="#free-lite" data-i18n="navFree">Free Lite</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh">中文</button>
+        </div>
+        <a href="#pricing" class="btn btn-primary btn-sm" data-i18n="navCta">Get 2-in-1 Bundle</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            <span data-i18n="heroEyebrow">ZERO API COST · PUBLICATION-GRADE AGENT SKILLS</span>
+          </div>
+          <h1 class="hero-title" data-i18n-html="heroTitle">Turn Claude Code &amp; Cursor into an <em>editorial design studio.</em></h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Stop shipping generic purple-gradient AI slides and raw Markdown changelogs. Drop our original SKILL.md packs into your workspace and generate investor pitch decks, board reviews, public roadmaps, and release monographs with bespoke inline SVG charts and $0 external API cost.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#demo-folio" class="btn btn-dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span data-i18n="heroTryDemo">Try Interactive Demos Below</span>
+            </a>
+            <a href="#pricing" class="btn btn-primary" data-i18n="heroGetBundle">Get 2-in-1 Pro Bundle ($16 / ¥69)</a>
+            <a href="#free-lite" class="btn btn-outline" data-i18n="heroFreeLite">Free Lite Packs</a>
+          </div>
+        </div>
+
+        <aside class="hero-ledger" aria-label="Skill Studio Spec Ledger">
+          <div class="ledger-head">
+            <span data-i18n="ledgerTitle">STUDIO SPECIFICATION LEDGER</span>
+            <span class="tabular">v1.0 · MIT / PRO</span>
+          </div>
+          <div class="ledger-item">
+            <div>
+              <div class="ledger-k" data-i18n="ledgerK1">External API / Token Add-on Cost</div>
+              <div class="ledger-sub" data-i18n="ledgerS1">Pure HTML/CSS + inline SVG · no image API keys</div>
+            </div>
+            <div class="ledger-v accent tabular">$0</div>
+          </div>
+          <div class="ledger-item">
+            <div>
+              <div class="ledger-k" data-i18n="ledgerK2">Curated Editorial Design Systems</div>
+              <div class="ledger-sub" data-i18n="ledgerS2">6 original light &amp; dark palettes · zero AI slop</div>
+            </div>
+            <div class="ledger-v tabular">6</div>
+          </div>
+          <div class="ledger-item">
+            <div>
+              <div class="ledger-k" data-i18n="ledgerK3">Production Reference Templates</div>
+              <div class="ledger-sub" data-i18n="ledgerS3">3 decks + 4 release hubs + 2 Node.js verifiers</div>
+            </div>
+            <div class="ledger-v tabular">7 + 2</div>
+          </div>
+          <div class="ledger-item">
+            <div>
+              <div class="ledger-k" data-i18n="ledgerK4">Framework Auto-Adaptation</div>
+              <div class="ledger-sub" data-i18n="ledgerS4">Next.js · React · Vue · Svelte · Astro · HTML5</div>
+            </div>
+            <div class="ledger-v tabular">100%</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Compatibility Strip -->
+    <div class="compat-strip">
+      <div class="container compat-inner">
+        <span class="compat-label" data-i18n="compatLabel">WORKS NATIVELY WITH STANDARD SKILL.MD AGENTS</span>
+        <div class="compat-badges">
+          <span class="compat-badge">Claude Code</span>
+          <span class="compat-badge">Cursor</span>
+          <span class="compat-badge">OpenAI Codex</span>
+          <span class="compat-badge">Antigravity</span>
+          <span class="compat-badge">Gemini CLI</span>
+          <span class="compat-badge">Windsurf</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         INTERACTIVE LIVE DEMOS SECTION
+         ============================================================ -->
+    <section class="section" id="demo-folio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" data-i18n="demoEyebrow">INTERACTIVE SANDBOX · CLICK TO TEST REAL OUTPUTS</div>
+            <h2 class="section-title" data-i18n="demoSectionTitle">Don’t guess from static mockups. Click through both skills live.</h2>
+            <p class="section-sub" data-i18n="demoSectionSub">Every chart, layout, filter, vote counter, and theme switch below is rendered with pure HTML/CSS and inline SVG—identical to what your coding agent outputs.</p>
+          </div>
+        </div>
+
+        <!-- DEMO 1: FOLIO PITCH DECK -->
+        <div class="demo-block folio-demo-root" id="folioDemoRoot" data-folio-theme="ivory-monograph">
+          <div class="demo-meta-bar">
+            <div class="demo-title-wrap">
+              <span class="demo-num">DEMO 01</span>
+              <h3 class="demo-heading">Folio Pitch Deck</h3>
+              <span class="demo-hint" data-i18n="folioHint">Switch 3 themes · Flip 16:9 slides · Toggle Grid (G) &amp; Speaker Notes (N)</span>
+            </div>
+            <a href="#pricing" class="btn btn-outline btn-sm" data-i18n="folioJumpBuy">Pro Pack · $12 / ¥49</a>
+          </div>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="chrome-left">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-url">folio-pitch-deck / interactive-16x9-stage.html</span>
+              </div>
+              <div class="chrome-controls">
+                <button type="button" class="ctrl-pill active" data-set-folio-theme="ivory-monograph">Ivory Monograph</button>
+                <button type="button" class="ctrl-pill" data-set-folio-theme="obsidian-ledger">Obsidian Ledger</button>
+                <button type="button" class="ctrl-pill" data-set-folio-theme="stone-terracotta">Stone Terracotta</button>
+              </div>
+            </div>
+
+            <div class="folio-theater">
+              <!-- Scaled 16:9 Stage -->
+              <div class="folio-stage-outer" id="folioStageOuter">
+                <div class="folio-logical-stage" id="folioLogicalStage">
+
+                  <!-- SLIDE 1: COVER MONOGRAPH -->
+                  <section class="f-slide active" data-slide-idx="0" data-slide-title="01 · Cover Monograph" data-notes-en="Anchor investors on one crisp claim: autonomous factories cannot depend on cloud GPUs. Veridian delivers deterministic 3.8ms inference inside air-gapped lines with 4.4x YoY ARR." data-notes-zh="开场第一页直接用一句话锁死投资人注意力：工业产线无法容忍云端 GPU 抖动，Veridian 在离线产线实现确定性 3.8ms 推理，ARR 同比 4.4 倍增长。">
+                    <div class="f-bar">
+                      <span><strong>VERIDIAN COMPUTE</strong> · SERIES A INVESTMENT MEMORANDUM</span>
+                      <span class="tabular">STRICTLY CONFIDENTIAL · 01 / 04</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 7.5fr 4.5fr; gap: 36px; flex:1; margin-top:22px; min-height:0;">
+                      <div style="border-right:1px solid var(--f-rule-strong); padding-right:34px; display:flex; flex-direction:column; justify-content:space-between;">
+                        <div>
+                          <span class="f-kicker">INDUSTRIAL EDGE INFERENCE RUNTIME</span>
+                          <h4 style="font-family:var(--font-serif); font-size:54px; font-weight:500; line-height:1.04; letter-spacing:-0.03em; margin-top:18px; color:var(--f-ink);">Deterministic AI inference at the <em style="font-style:italic; color:var(--f-acc);">physical edge.</em></h4>
+                          <p style="font-size:16px; line-height:1.5; color:var(--f-ink2); margin-top:18px; max-width:560px;">Veridian compiles multimodal vision and control models into cryptographically signed, sub-5ms runtimes deployed across air-gapped manufacturing plants.</p>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding-top:16px; border-top:1px solid var(--f-rule);">
+                          <div>
+                            <div class="f-eyebrow" style="margin-bottom:2px;">PRESENTED BY</div>
+                            <div style="font-size:14px; font-weight:600; color:var(--f-ink);">Elena Vance, CEO &amp; Dr. Marcus Chen, CTO</div>
+                          </div>
+                          <div style="text-align:right;">
+                            <div class="f-eyebrow" style="margin-bottom:2px;">EDITION</div>
+                            <div style="font-family:var(--font-mono); font-size:12px; color:var(--f-ink2);">Q4 2026 · SAN FRANCISCO</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div style="display:flex; flex-direction:column; justify-content:space-between;">
+                        <div class="f-panel f-panel-top" style="padding:14px 16px;">
+                          <div class="f-eyebrow">RUNTIME LATTICE TOPOLOGY</div>
+                          <svg viewBox="0 0 340 140" width="100%" role="img" aria-label="Runtime topology diagram">
+                            <line x1="48" y1="68" x2="148" y2="68" stroke="var(--f-acc)" stroke-width="1.6"/>
+                            <line x1="192" y1="68" x2="288" y2="34" stroke="var(--f-acc)" stroke-width="1.6"/>
+                            <line x1="192" y1="68" x2="288" y2="68" stroke="var(--f-acc2)" stroke-width="2"/>
+                            <line x1="192" y1="68" x2="288" y2="102" stroke="var(--f-acc)" stroke-width="1.6"/>
+                            <circle cx="48" cy="68" r="16" fill="var(--f-surface)" stroke="var(--f-ink)" stroke-width="1.4"/>
+                            <circle cx="48" cy="68" r="5" fill="var(--f-ink)"/>
+                            <rect x="148" y="42" width="46" height="52" rx="3" fill="var(--f-acc)"/>
+                            <text x="171" y="72" text-anchor="middle" fill="#FDFBF7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">V-OS</text>
+                            <circle cx="288" cy="34" r="9" fill="var(--f-surface)" stroke="var(--f-acc)" stroke-width="1.6"/>
+                            <circle cx="288" cy="68" r="11" fill="var(--f-acc2)"/>
+                            <circle cx="288" cy="102" r="9" fill="var(--f-surface)" stroke="var(--f-acc)" stroke-width="1.6"/>
+                            <text x="48" y="106" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">SENSOR BUS</text>
+                            <text x="171" y="114" text-anchor="middle" fill="var(--f-acc)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">3.8ms P99</text>
+                            <text x="288" y="130" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">ACTUATORS</text>
+                          </svg>
+                        </div>
+                        <div style="border-top:1px solid var(--f-rule-strong); margin-top:12px;">
+                          <div class="f-row">
+                            <div><div class="f-row-l">Annual Recurring Revenue</div><div class="f-row-m">4.4x YoY · 38 Plant Lines</div></div>
+                            <div class="f-row-v tabular" style="color:var(--f-acc);">$4.8M</div>
+                          </div>
+                          <div class="f-row">
+                            <div><div class="f-row-l">Net Dollar Retention</div><div class="f-row-m">Multi-plant expansion</div></div>
+                            <div class="f-row-v tabular">142%</div>
+                          </div>
+                          <div class="f-row">
+                            <div><div class="f-row-l">Series A Financing Ask</div><div class="f-row-m">24-month runway to Series B</div></div>
+                            <div class="f-row-v tabular">$18.0M</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="f-foot">
+                      <span>Veridian Compute, Inc. · Folio Pitch Deck Live Preview</span>
+                      <span>Click Prev / Next · Toggle Grid · Toggle Speaker Notes</span>
+                    </div>
+                  </section>
+
+                  <!-- SLIDE 2: TRACTION COMBO CHART -->
+                  <section class="f-slide" data-slide-idx="1" data-slide-title="02 · ARR & NRR Traction" data-notes-en="Walk through the compounding expansion engine: once Line 1 clears plant IT review, Lines 2–5 close without a second security audit, lifting NRR to 142% with 0.64x burn multiple." data-notes-zh="重点强调复利扩张逻辑：工厂 1 号线通过安全认证后，2–5 号线无需二次审核即可直接放量，推动净留存率达到 142%，净烧钱倍数仅 0.64x。">
+                    <div class="f-bar">
+                      <span><strong>VERIDIAN COMPUTE</strong> · 02 TRACTION &amp; UNIT ECONOMICS</span>
+                      <span class="tabular">SERIES A · 02 / 04</span>
+                    </div>
+                    <div class="f-head">
+                      <h4 class="f-h">ARR scaled <em>4.4x in five quarters</em> with 142% net dollar retention.</h4>
+                      <span class="f-kicker tabular">Q4 2026 · $4.80M ARR</span>
+                    </div>
+                    <div class="f-grid">
+                      <div class="f-panel f-panel-top" style="grid-column: span 8;">
+                        <div class="f-eyebrow">QUARTERLY CONTRACTED ARR ($M) &amp; NET DOLLAR RETENTION (%)</div>
+                        <svg viewBox="0 0 680 340" width="100%" style="margin-top:8px;" role="img" aria-label="Quarterly ARR bar chart and NRR line">
+                          <line x1="54" y1="44" x2="626" y2="44" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <line x1="54" y1="106" x2="626" y2="106" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <line x1="54" y1="168" x2="626" y2="168" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <line x1="54" y1="230" x2="626" y2="230" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <line x1="54" y1="292" x2="626" y2="292" stroke="var(--f-rule-strong)"/>
+                          <text x="44" y="48" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">$5.5M</text>
+                          <text x="44" y="110" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">$4.0M</text>
+                          <text x="44" y="172" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">$2.5M</text>
+                          <text x="44" y="234" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">$1.2M</text>
+                          <text x="44" y="296" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">$0.0M</text>
+                          <!-- Bars -->
+                          <rect x="74" y="266" width="44" height="26" rx="2" fill="var(--f-acc)" opacity="0.22"/>
+                          <rect x="144" y="253" width="44" height="39" rx="2" fill="var(--f-acc)" opacity="0.30"/>
+                          <rect x="214" y="239" width="44" height="53" rx="2" fill="var(--f-acc)" opacity="0.40"/>
+                          <rect x="284" y="218" width="44" height="74" rx="2" fill="var(--f-acc)" opacity="0.52"/>
+                          <rect x="354" y="188" width="44" height="104" rx="2" fill="var(--f-acc)" opacity="0.65"/>
+                          <rect x="424" y="152" width="44" height="140" rx="2" fill="var(--f-acc)" opacity="0.78"/>
+                          <rect x="494" y="112" width="44" height="180" rx="2" fill="var(--f-acc)" opacity="0.88"/>
+                          <rect x="564" y="72" width="46" height="220" rx="2" fill="var(--f-acc)"/>
+                          <!-- Value Labels -->
+                          <text x="96" y="259" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$0.55M</text>
+                          <text x="166" y="246" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$0.82M</text>
+                          <text x="236" y="232" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$1.10M</text>
+                          <text x="306" y="211" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$1.54M</text>
+                          <text x="376" y="181" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$2.18M</text>
+                          <text x="446" y="145" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$2.95M</text>
+                          <text x="516" y="105" text-anchor="middle" fill="var(--f-ink2)" font-family="JetBrains Mono, monospace" font-size="9.5">$3.82M</text>
+                          <text x="587" y="64" text-anchor="middle" fill="var(--f-acc)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">$4.80M</text>
+                          <!-- NRR Line -->
+                          <polyline points="96,138 166,125 236,113 306,102 376,94 446,87 516,83 587,85" fill="none" stroke="var(--f-acc2)" stroke-width="2.4"/>
+                          <circle cx="96" cy="138" r="4" fill="var(--f-surface)" stroke="var(--f-acc2)" stroke-width="2.2"/>
+                          <circle cx="236" cy="113" r="4" fill="var(--f-surface)" stroke="var(--f-acc2)" stroke-width="2.2"/>
+                          <circle cx="376" cy="94" r="4" fill="var(--f-surface)" stroke="var(--f-acc2)" stroke-width="2.2"/>
+                          <circle cx="587" cy="85" r="4.5" fill="var(--f-surface)" stroke="var(--f-acc2)" stroke-width="2.4"/>
+                          <rect x="462" y="34" width="84" height="24" rx="3" fill="var(--f-surface)" stroke="var(--f-acc2)"/>
+                          <text x="504" y="50" text-anchor="middle" fill="var(--f-acc2)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">NRR 142%</text>
+                          <!-- X Axis -->
+                          <text x="96" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q1 '25</text>
+                          <text x="166" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q2 '25</text>
+                          <text x="236" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q3 '25</text>
+                          <text x="306" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q4 '25</text>
+                          <text x="376" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q1 '26</text>
+                          <text x="446" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q2 '26</text>
+                          <text x="516" y="314" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q3 '26</text>
+                          <text x="587" y="314" text-anchor="middle" fill="var(--f-ink)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Q4 '26</text>
+                        </svg>
+                      </div>
+                      <div class="f-panel" style="grid-column: span 4;">
+                        <div class="f-eyebrow">SAAS &amp; EFFICIENCY LEDGER</div>
+                        <div class="f-row"><div><div class="f-row-l">Gross Margin</div><div class="f-row-m">Software-only license</div></div><div class="f-row-v tabular" style="color:var(--f-acc);">78.4%</div></div>
+                        <div class="f-row"><div><div class="f-row-l">CAC Payback</div><div class="f-row-m">Down from 16.5 mo</div></div><div class="f-row-v tabular">11.2m</div></div>
+                        <div class="f-row"><div><div class="f-row-l">LTV / CAC Ratio</div><div class="f-row-m">3.2-yr avg contract</div></div><div class="f-row-v tabular">6.8x</div></div>
+                        <div class="f-row"><div><div class="f-row-l">Net Burn Multiple</div><div class="f-row-m">Best-decile efficiency</div></div><div class="f-row-v tabular">0.64x</div></div>
+                        <div style="margin-top:auto; padding:10px 12px; background:var(--f-subtle); border-left:2.5px solid var(--f-acc); font-family:var(--font-serif); font-style:italic; font-size:13px; color:var(--f-ink);">“Once Line 1 certifies, Lines 2–5 close without a second IT security review.”</div>
+                      </div>
+                    </div>
+                    <div class="f-foot">
+                      <span>Audited management accounts through Dec 31, 2026</span>
+                      <span>Veridian Compute · Confidential</span>
+                    </div>
+                  </section>
+
+                  <!-- SLIDE 3: BOARD WATERFALL BRIDGE -->
+                  <section class="f-slide" data-slide-idx="2" data-slide-title="03 · Q4 ARR Waterfall" data-notes-en="Board review archetype: show exact bridge math ($11.30M + $1.72M + $1.68M - $0.50M = $14.20M) with zero competitive losses and 139% multi-module NRR." data-notes-zh="董事会季度复盘范式：用精确瀑布桥拆解 ARR 变动（$11.30M 起步，新客 +$1.72M，增购 +$1.68M，流失 -$0.50M，期末 $14.20M），零竞品流失。">
+                    <div class="f-bar">
+                      <span><strong>KESTREL TREASURY</strong> · 03 BOARD ARR WATERFALL BRIDGE</span>
+                      <span class="tabular">Q3 TO Q4 2026 · 03 / 04</span>
+                    </div>
+                    <div class="f-head">
+                      <h4 class="f-h">Expansion drove <em>58% of net new ARR,</em> lifting run-rate to $14.20M.</h4>
+                      <span class="f-kicker tabular">NET NEW ARR · +$2.90M (+25.7%)</span>
+                    </div>
+                    <div class="f-grid">
+                      <div class="f-panel f-panel-top" style="grid-column: span 7;">
+                        <div class="f-eyebrow">Q4 2026 ARR WATERFALL BRIDGE ($ MILLIONS)</div>
+                        <svg viewBox="0 0 600 320" width="100%" style="margin-top:10px;" role="img" aria-label="ARR waterfall chart">
+                          <line x1="48" y1="274" x2="574" y2="274" stroke="var(--f-rule-strong)"/>
+                          <line x1="48" y1="68" x2="574" y2="68" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <line x1="48" y1="138" x2="574" y2="138" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <line x1="48" y1="208" x2="574" y2="208" stroke="var(--f-rule)" stroke-dasharray="3 3"/>
+                          <!-- Base -->
+                          <rect x="64" y="152" width="60" height="122" rx="2" fill="var(--f-muted)" opacity="0.45"/>
+                          <text x="94" y="143" text-anchor="middle" fill="var(--f-ink)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">$11.30M</text>
+                          <text x="94" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Q3 Base</text>
+                          <!-- New Logos -->
+                          <rect x="150" y="108" width="60" height="44" rx="2" fill="var(--f-acc)"/>
+                          <text x="180" y="99" text-anchor="middle" fill="var(--f-acc)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">+$1.72M</text>
+                          <text x="180" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">New Logos</text>
+                          <!-- Expansion -->
+                          <rect x="236" y="64" width="60" height="44" rx="2" fill="var(--f-acc)"/>
+                          <text x="266" y="55" text-anchor="middle" fill="var(--f-acc)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">+$1.68M</text>
+                          <text x="266" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Expansion</text>
+                          <!-- Contraction -->
+                          <rect x="322" y="64" width="60" height="10" rx="2" fill="var(--f-neg)"/>
+                          <text x="352" y="90" text-anchor="middle" fill="var(--f-neg)" font-family="JetBrains Mono, monospace" font-size="10">-$0.28M</text>
+                          <text x="352" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Contract.</text>
+                          <!-- Churn -->
+                          <rect x="408" y="74" width="60" height="8" rx="2" fill="var(--f-neg)"/>
+                          <text x="438" y="98" text-anchor="middle" fill="var(--f-neg)" font-family="JetBrains Mono, monospace" font-size="10">-$0.22M</text>
+                          <text x="438" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Churn</text>
+                          <!-- Ending -->
+                          <rect x="494" y="82" width="66" height="192" rx="2" fill="var(--f-acc2)"/>
+                          <text x="527" y="72" text-anchor="middle" fill="var(--f-acc2)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">$14.20M</text>
+                          <text x="527" y="294" text-anchor="middle" fill="var(--f-ink)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Q4 Ending</text>
+                        </svg>
+                      </div>
+                      <div class="f-panel" style="grid-column: span 5; gap:12px;">
+                        <div class="f-eyebrow">DRIVER ATTRIBUTION &amp; RETENTION HEALTH</div>
+                        <div style="padding:12px 14px; background:var(--f-subtle); border-left:2.5px solid var(--f-acc); border-radius:3px;">
+                          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--f-acc); font-weight:600;">EXPANSION ENGINE (+$1.68M · 128% NRR)</div>
+                          <p style="font-size:12.5px; color:var(--f-ink2); margin-top:4px; line-height:1.45;">Multi-module cohorts running Cash Visibility + FX Sweep retain at 139% NRR vs. 111% single-module.</p>
+                        </div>
+                        <div style="padding:12px 14px; background:var(--f-subtle); border-left:2.5px solid var(--f-acc2); border-radius:3px;">
+                          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--f-acc2); font-weight:600;">UPMARKET NEW LOGOS (+$1.72M · $90.5K ACV)</div>
+                          <p style="font-size:12.5px; color:var(--f-ink2); margin-top:4px; line-height:1.45;">7 of 19 new logos signed &gt;$120K ACV contracts across European logistics and fintech treasury desks.</p>
+                        </div>
+                        <div style="padding:12px 14px; background:var(--f-subtle); border-left:2.5px solid var(--f-neg); border-radius:3px;">
+                          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--f-neg); font-weight:600;">TOTAL ATTRITION (-$0.50M · 96.4% GRR)</div>
+                          <p style="font-size:12.5px; color:var(--f-ink2); margin-top:4px; line-height:1.45;">Both churned accounts were acquired by legacy conglomerates; zero competitive losses to direct peers.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="f-foot">
+                      <span>Switch to Obsidian Ledger theme above to see dark executive board styling</span>
+                      <span>Kestrel Treasury · Board Privileged</span>
+                    </div>
+                  </section>
+
+                  <!-- SLIDE 4: ENTERPRISE ROI PAYBACK CURVE -->
+                  <section class="f-slide" data-slide-idx="3" data-slide-title="04 · Enterprise ROI Model" data-notes-en="Enterprise sales proposal archetype: close CFO objections by proving break-even hits in Month 5.4 with contractual 2.3x downside floor and zero hardware CapEx." data-notes-zh="B2B 大客户提案范式：直接用 18 个月现金流曲线打消 CFO 疑虑——第 5.4 个月回本、首年净省 $1.18M、且零硬件改造投入。">
+                    <div class="f-bar">
+                      <span><strong>HELIOS GRID × MERIDIAN LOGISTICS</strong> · 04 COMMERCIAL ROI &amp; PAYBACK</span>
+                      <span class="tabular">18-MONTH CASH FLOW · 04 / 04</span>
+                    </div>
+                    <div class="f-head">
+                      <h4 class="f-h">Meridian hits full payback in <em>Month 5.4</em> and nets $1.18M in Year 1.</h4>
+                      <span class="f-kicker tabular">YEAR-1 NET ROI · 3.1x · 5.4 MO PAYBACK</span>
+                    </div>
+                    <div class="f-grid">
+                      <div class="f-panel f-panel-top" style="grid-column: span 5;">
+                        <div class="f-eyebrow">YEAR-1 COMMERCIAL LEDGER (14 HUBS · 42 MW)</div>
+                        <div class="f-row"><div><div class="f-row-l">Annual Platform License</div><div class="f-row-m">$24.3K / hub · 3-yr lock</div></div><div class="f-row-v tabular" style="color:var(--f-neg);">-$340K</div></div>
+                        <div class="f-row"><div><div class="f-row-l">One-Time Onboarding</div><div class="f-row-m">BMS &amp; tariff calibration</div></div><div class="f-row-v tabular" style="color:var(--f-neg);">-$45K</div></div>
+                        <div class="f-row"><div><div class="f-row-l">Gross Utility Savings</div><div class="f-row-m">Conservative 85% case</div></div><div class="f-row-v tabular" style="color:var(--f-acc2);">+$1,565K</div></div>
+                        <div style="margin-top:auto; padding:14px 16px; background:var(--f-subtle); border:1px solid var(--f-rule-strong); border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+                          <div><div class="f-eyebrow" style="margin-bottom:2px;">YEAR-1 NET CASH BENEFIT</div><div style="font-size:12px; color:var(--f-ink2);">3.1x Yr-1 ROI · 4.6x Yr-2 Steady</div></div>
+                          <div style="font-family:var(--font-serif); font-size:30px; font-weight:500; color:var(--f-acc);" class="tabular">+$1.18M</div>
+                        </div>
+                      </div>
+                      <div class="f-panel" style="grid-column: span 7; border-top:2.5px solid var(--f-acc2);">
+                        <div class="f-eyebrow">CUMULATIVE NET CASH FLOW ACROSS 18 MONTHS ($ THOUSANDS)</div>
+                        <svg viewBox="0 0 600 320" width="100%" style="margin-top:10px;" role="img" aria-label="18-month cumulative ROI payback curve">
+                          <line x1="56" y1="215" x2="564" y2="215" stroke="var(--f-ink)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                          <line x1="56" y1="68" x2="564" y2="68" stroke="var(--f-rule)"/>
+                          <line x1="56" y1="142" x2="564" y2="142" stroke="var(--f-rule)"/>
+                          <text x="46" y="72" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">+$2.0M</text>
+                          <text x="46" y="146" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">+$1.0M</text>
+                          <text x="46" y="219" text-anchor="end" fill="var(--f-ink)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">$0</text>
+                          <text x="46" y="268" text-anchor="end" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="10">-$0.5M</text>
+                          <!-- Negative area & positive area -->
+                          <polygon points="56,215 56,254 208,215" fill="var(--f-neg)" opacity="0.16"/>
+                          <polygon points="208,215 394,126 420,144 556,66 556,215" fill="var(--f-acc2)" opacity="0.16"/>
+                          <polyline points="56,254 208,215" fill="none" stroke="var(--f-neg)" stroke-width="2.6"/>
+                          <polyline points="208,215 394,126 420,144 556,66" fill="none" stroke="var(--f-acc2)" stroke-width="2.8"/>
+                          <line x1="208" y1="175" x2="208" y2="265" stroke="var(--f-acc)" stroke-dasharray="3 3"/>
+                          <circle cx="208" cy="215" r="5" fill="var(--f-acc)"/>
+                          <rect x="132" y="146" width="152" height="24" rx="3" fill="var(--f-acc)"/>
+                          <text x="208" y="162" text-anchor="middle" fill="#FDFBF7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">BREAK-EVEN: MONTH 5.4</text>
+                          <circle cx="556" cy="66" r="5" fill="var(--f-acc2)"/>
+                          <rect x="444" y="34" width="116" height="24" rx="3" fill="var(--f-acc2)"/>
+                          <text x="502" y="50" text-anchor="middle" fill="#FDFBF7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">M18: +$2.01M</text>
+                          <text x="56" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">M0</text>
+                          <text x="208" y="294" text-anchor="middle" fill="var(--f-acc)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">M5.4</text>
+                          <text x="394" y="294" text-anchor="middle" fill="var(--f-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">M12</text>
+                          <text x="556" y="294" text-anchor="middle" fill="var(--f-ink)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">M18</text>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="f-foot">
+                      <span>Switch to Stone Terracotta theme above for warm enterprise proposal palette</span>
+                      <span>Helios Grid × Meridian Logistics</span>
+                    </div>
+                  </section>
+
+                </div>
+              </div>
+
+              <!-- 2x2 Overview Grid Mode -->
+              <div class="folio-grid-view" id="folioGridView" aria-label="Slide overview grid"></div>
+
+              <!-- Interactive Controls HUD -->
+              <div class="folio-hud-bar">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button type="button" class="ctrl-pill" id="folioPrevBtn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    <span data-i18n="btnPrev">Prev</span>
+                  </button>
+                  <span style="font-family:var(--font-mono); font-size:12px; color:#A8B2C4; padding:0 6px;" class="tabular" id="folioCounter">01 / 04</span>
+                  <button type="button" class="ctrl-pill" id="folioNextBtn">
+                    <span data-i18n="btnNext">Next</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+
+                <div class="folio-dots" id="folioDots" aria-label="Slide selector">
+                  <button type="button" class="folio-dot active" data-goto="0" aria-label="Slide 1"></button>
+                  <button type="button" class="folio-dot" data-goto="1" aria-label="Slide 2"></button>
+                  <button type="button" class="folio-dot" data-goto="2" aria-label="Slide 3"></button>
+                  <button type="button" class="folio-dot" data-goto="3" aria-label="Slide 4"></button>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button type="button" class="ctrl-pill" id="folioGridBtn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span data-i18n="btnGrid">Overview Grid (G)</span>
+                  </button>
+                  <button type="button" class="ctrl-pill" id="folioNotesBtn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span data-i18n="btnNotes">Speaker Notes (N)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Speaker Notes Drawer -->
+              <div class="folio-notes-box" id="folioNotesBox">
+                <div class="folio-notes-label" data-i18n="notesLabel">EXECUTIVE SPEAKER NOTES · ACTIVE SLIDE</div>
+                <p class="folio-notes-text" id="folioNotesText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEMO 2: CHRONICLE RELEASE HUB -->
+        <div class="demo-block" id="demo-chronicle">
+          <div class="demo-meta-bar">
+            <div class="demo-title-wrap">
+              <span class="demo-num">DEMO 02</span>
+              <h3 class="demo-heading">Chronicle Release Hub</h3>
+              <span class="demo-hint" data-i18n="chronicleHint">Filter categories · Upvote roadmap items · Toggle Before/After metrics</span>
+            </div>
+            <a href="#pricing" class="btn btn-outline btn-sm" data-i18n="chronicleJumpBuy">Pro Pack · $9.90 / ¥39</a>
+          </div>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="chrome-left">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-url" id="chronicleUrl">chronicle-release-hub / 02-b2b-public-roadmap.html</span>
+              </div>
+              <div class="chrome-controls">
+                <button type="button" class="ctrl-pill active" data-c-tab="roadmap" data-i18n="tabRoadmap">Public Roadmap + Votes</button>
+                <button type="button" class="ctrl-pill" data-c-tab="monograph" data-i18n="tabMonograph">Before / After Monograph</button>
+                <button type="button" class="ctrl-pill" data-c-tab="changelog" data-i18n="tabChangelog">Engineering Changelog</button>
+              </div>
+            </div>
+
+            <!-- MODE A: PUBLIC ROADMAP + CATEGORY FILTER + LIVE UPVOTE -->
+            <div class="chronicle-body c-alabaster chronicle-panel active" id="cPanel-roadmap">
+              <div class="c-header">
+                <div>
+                  <div class="c-eyebrow">CAIRNFLOW · ENTERPRISE COMPLIANCE CLOUD · ALABASTER PRESS</div>
+                  <h4 class="c-title">Transparent Product Roadmap</h4>
+                </div>
+                <div class="c-stat-pill tabular">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                  <span data-i18n="totalSignals">Total Priority Signals:</span>
+                  <strong id="totalVotesCount">1,107</strong>
+                </div>
+              </div>
+
+              <div class="c-filter-bar">
+                <div class="c-pills" role="group" aria-label="Roadmap track filter">
+                  <button type="button" class="c-pill active" data-r-filter="all">All Tracks (6)</button>
+                  <button type="button" class="c-pill" data-r-filter="security">Security</button>
+                  <button type="button" class="c-pill" data-r-filter="platform">Platform</button>
+                  <button type="button" class="c-pill" data-r-filter="integrations">Integrations</button>
+                  <button type="button" class="c-pill" data-r-filter="analytics">Analytics</button>
+                </div>
+                <span style="font-family:var(--font-mono); font-size:11px; color:#727988;" data-i18n="voteTip">Click any vote counter to register priority signal</span>
+              </div>
+
+              <div class="roadmap-cols">
+                <div class="roadmap-col">
+                  <div class="roadmap-col-head"><span>Now — Q4 2026</span><span class="meta">IN BUILD</span></div>
+                  <article class="r-card" data-r-cat="security">
+                    <div class="r-card-top">
+                      <span class="r-tag sec">SECURITY</span>
+                      <button type="button" class="vote-btn" data-vote-id="v1" data-base="248" aria-pressed="false">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span class="vote-num tabular">248</span>
+                      </button>
+                    </div>
+                    <h4>Automated SOC 2 Type II Evidence Collectors</h4>
+                    <p>Zero-touch hourly snapshots for AWS IAM, Okta drift, and GitHub branch rules with Merkle timestamps.</p>
+                    <div class="r-prog-wrap"><div class="r-prog"><i style="width:84%;"></i></div><span class="tabular">84%</span></div>
+                  </article>
+                  <article class="r-card" data-r-cat="platform">
+                    <div class="r-card-top">
+                      <span class="r-tag plat">PLATFORM</span>
+                      <button type="button" class="vote-btn" data-vote-id="v2" data-base="192" aria-pressed="false">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span class="vote-num tabular">192</span>
+                      </button>
+                    </div>
+                    <h4>Multi-Entity Workspace Inheritance &amp; RBAC</h4>
+                    <p>Define parent holding-company baselines once while regional subsidiaries override jurisdiction clauses.</p>
+                    <div class="r-prog-wrap"><div class="r-prog"><i style="width:72%;"></i></div><span class="tabular">72%</span></div>
+                  </article>
+                </div>
+
+                <div class="roadmap-col">
+                  <div class="roadmap-col-head"><span>Next — Q1 2027</span><span class="meta">SCOPED</span></div>
+                  <article class="r-card" data-r-cat="security">
+                    <div class="r-card-top">
+                      <span class="r-tag sec">SECURITY</span>
+                      <button type="button" class="vote-btn" data-vote-id="v3" data-base="214" aria-pressed="false">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span class="vote-num tabular">214</span>
+                      </button>
+                    </div>
+                    <h4>EU AI Act &amp; ISO 42001 Governance Matrix</h4>
+                    <p>Pre-mapped control catalogs for foundation model inventories, red-team logs, and dataset attestations.</p>
+                    <div class="r-prog-wrap"><div class="r-prog"><i style="width:48%; background:#1D4ED8;"></i></div><span>Spec Locked</span></div>
+                  </article>
+                  <article class="r-card" data-r-cat="analytics">
+                    <div class="r-card-top">
+                      <span class="r-tag ana">ANALYTICS</span>
+                      <button type="button" class="vote-btn" data-vote-id="v4" data-base="179" aria-pressed="false">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span class="vote-num tabular">179</span>
+                      </button>
+                    </div>
+                    <h4>Board-Ready Risk Exposure &amp; SLA Digest</h4>
+                    <p>Scheduled executive briefings highlighting mean-time-to-remediate trends and overdue attestations.</p>
+                    <div class="r-prog-wrap"><div class="r-prog"><i style="width:36%; background:#1D4ED8;"></i></div><span>Design QA</span></div>
+                  </article>
+                </div>
+
+                <div class="roadmap-col">
+                  <div class="roadmap-col-head"><span>Exploring — Q2 2027</span><span class="meta">OPEN RFCS</span></div>
+                  <article class="r-card" data-r-cat="integrations">
+                    <div class="r-card-top">
+                      <span class="r-tag int">INTEGRATIONS</span>
+                      <button type="button" class="vote-btn" data-vote-id="v5" data-base="156" aria-pressed="false">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span class="vote-num tabular">156</span>
+                      </button>
+                    </div>
+                    <h4>Bi-Directional Jira &amp; Linear Remediation Sync</h4>
+                    <p>Automatically open engineering tickets on failed compliance checks and close exceptions on PR merge.</p>
+                    <div class="r-prog-wrap"><div class="r-prog"><i style="width:26%; background:#B45309;"></i></div><span>RFC-047</span></div>
+                  </article>
+                  <article class="r-card" data-r-cat="platform">
+                    <div class="r-card-top">
+                      <span class="r-tag plat">PLATFORM</span>
+                      <button type="button" class="vote-btn" data-vote-id="v6" data-base="118" aria-pressed="false">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+                        <span class="vote-num tabular">118</span>
+                      </button>
+                    </div>
+                    <h4>BYOK Sovereign EU Data Residency</h4>
+                    <p>Customer-managed envelope encryption keys hosted in Frankfurt HSM clusters with instant revocation.</p>
+                    <div class="r-prog-wrap"><div class="r-prog"><i style="width:18%; background:#B45309;"></i></div><span>RFC-060</span></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE B: SEASONAL RELEASE MONOGRAPH (BEFORE / AFTER COMPARISON TOGGLE) -->
+            <div class="chronicle-body c-linen chronicle-panel" id="cPanel-monograph">
+              <div class="mono-grid">
+                <div>
+                  <div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; color:#767065; margin-bottom:8px;">ALDER TREASURY · LINEN ATELIER · RELEASE 8.0</div>
+                  <h4 style="font-family:var(--font-serif); font-size:34px; font-weight:500; line-height:1.08; letter-spacing:-0.025em; color:#1A1917;">Autonomous Liquidity Across Fourteen Settlement Rails</h4>
+                  <p style="font-size:14px; color:#4D4942; margin-top:10px; line-height:1.55;">Compare operational impact before and after upgrading to Release 8.0 with live interactive benchmark toggling.</p>
+
+                  <div style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                    <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.09em; color:#767065;">OPERATIONAL IMPACT BENCHMARK</span>
+                    <div class="mono-toggle-wrap" role="group" aria-label="Before and after version toggle">
+                      <button type="button" class="mono-toggle-btn" data-compare="before">Before (v7.4)</button>
+                      <button type="button" class="mono-toggle-btn active" data-compare="after">Winter 2026 (v8.0)</button>
+                    </div>
+                  </div>
+
+                  <div class="mono-kpis">
+                    <div class="mono-kpi">
+                      <div class="mono-kpi-lbl">DAILY CLOSE RECONCILIATION</div>
+                      <div class="mono-kpi-val tabular" id="mk-recon">3m 10s</div>
+                      <div class="mono-kpi-sub" id="mk-recon-sub">-98.8% vs manual batch</div>
+                    </div>
+                    <div class="mono-kpi">
+                      <div class="mono-kpi-lbl">BLENDED FX EXECUTION SPREAD</div>
+                      <div class="mono-kpi-val tabular" id="mk-fx">9 bps</div>
+                      <div class="mono-kpi-sub" id="mk-fx-sub">Direct interbank routing</div>
+                    </div>
+                    <div class="mono-kpi">
+                      <div class="mono-kpi-lbl">LIQUIDITY SWEEP WINDOW</div>
+                      <div class="mono-kpi-val tabular" id="mk-win">24/7 Live</div>
+                      <div class="mono-kpi-sub" id="mk-win-sub">14 local instant rails</div>
+                    </div>
+                    <div class="mono-kpi">
+                      <div class="mono-kpi-lbl">IMMUTABLE AUDIT COVERAGE</div>
+                      <div class="mono-kpi-val tabular" id="mk-audit">100.0%</div>
+                      <div class="mono-kpi-sub" id="mk-audit-sub">Signed SHA-256 ledger</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mono-schematic">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.09em; color:#767065;">SCHEMATIC 01 · MULTI-CURRENCY SWEEP ENGINE</span>
+                    <span id="monoStatusPill" style="font-family:var(--font-mono); font-size:10px; font-weight:600; color:#14532D; background:rgba(20,83,45,0.10); padding:4px 8px; border-radius:3px;">AUTO-SWEEP ACTIVE · 15M CADENCE</span>
+                  </div>
+                  <svg viewBox="0 0 560 220" width="100%" role="img" aria-label="Multi-currency treasury sweep architecture">
+                    <!-- Left Accounts -->
+                    <rect x="10" y="14" width="166" height="54" rx="5" fill="#FFFFFF" stroke="#DDD5C5"/>
+                    <text x="22" y="33" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">USD OPERATING · FEDNOW</text>
+                    <text x="22" y="55" fill="#1A1917" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">$4.82M</text>
+                    <text x="164" y="55" text-anchor="end" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">Floor $2.0M</text>
+
+                    <rect x="10" y="83" width="166" height="54" rx="5" fill="#FFFFFF" stroke="#DDD5C5"/>
+                    <text x="22" y="102" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">EUR OPERATING · SEPA INST</text>
+                    <text x="22" y="124" fill="#1A1917" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">EUR 2.14M</text>
+                    <text x="164" y="124" text-anchor="end" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">Floor 1.0M</text>
+
+                    <rect x="10" y="152" width="166" height="54" rx="5" fill="#FFFFFF" stroke="#DDD5C5"/>
+                    <text x="22" y="171" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">GBP OPERATING · FPS</text>
+                    <text x="22" y="193" fill="#1A1917" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">GBP 1.35M</text>
+                    <text x="164" y="193" text-anchor="end" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">Floor 0.8M</text>
+
+                    <!-- Connectors -->
+                    <path d="M176 41 L202 41 L202 110 L226 110" fill="none" stroke="#14532D" stroke-width="1.6"/>
+                    <line x1="176" y1="110" x2="226" y2="110" stroke="#14532D" stroke-width="1.6"/>
+                    <path d="M176 179 L202 179 L202 110 L226 110" fill="none" stroke="#14532D" stroke-width="1.6"/>
+
+                    <!-- Policy Router -->
+                    <rect x="226" y="42" width="136" height="136" rx="6" fill="#F3EFE6" stroke="#14532D" stroke-width="1.4"/>
+                    <text x="240" y="66" fill="#767065" font-family="JetBrains Mono, monospace" font-size="9">POLICY ROUTER v8</text>
+                    <text x="240" y="88" fill="#1A1917" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Surplus Sweep</text>
+                    <text x="240" y="114" fill="#4D4942" font-family="JetBrains Mono, monospace" font-size="9.5">Spread Cap: 10 bps</text>
+                    <text x="240" y="131" fill="#4D4942" font-family="JetBrains Mono, monospace" font-size="9.5">Net Sweep: $4.68M</text>
+                    <rect x="240" y="144" width="108" height="22" rx="3" fill="rgba(20,83,45,0.12)"/>
+                    <text x="294" y="159" text-anchor="middle" fill="#14532D" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">ALL CHECKS PASSED</text>
+
+                    <line x1="362" y1="110" x2="394" y2="110" stroke="#14532D" stroke-width="2"/>
+                    <polygon points="394,105 403,110 394,115" fill="#14532D"/>
+
+                    <!-- Vault -->
+                    <rect x="403" y="28" width="147" height="164" rx="7" fill="#14532D"/>
+                    <text x="418" y="54" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="9">CONSOLIDATED VAULT</text>
+                    <text x="418" y="84" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="600">$18.42M</text>
+                    <text x="418" y="103" fill="#D1FAE5" font-family="JetBrains Mono, monospace" font-size="10">4.85% Effective APY</text>
+                    <line x1="418" y1="120" x2="534" y2="120" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="418" y="142" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="9">Est. Annual Yield</text>
+                    <text x="418" y="162" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">+$893,370 / yr</text>
+                    <text x="418" y="180" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="9">T+0 Liquidity Access</text>
+                  </svg>
+                  <div style="font-family:var(--font-mono); font-size:11px; color:#767065; margin-top:10px; border-top:1px solid #DDD5C5; padding-top:10px;" id="monoFootnote">
+                    v8.0 active: Zero-touch NetSuite &amp; SAP journal posting attached to every intercompany sweep.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE C: OBSIDIAN TELEMETRY CHANGELOG + TAG FILTER + COPY CLI -->
+            <div class="chronicle-body c-obsidian chronicle-panel" id="cPanel-changelog">
+              <div class="c-header">
+                <div>
+                  <div class="c-eyebrow" style="color:#2DD4BF;">VECTRAEDGE · DISTRIBUTED VECTOR RUNTIME · OBSIDIAN TELEMETRY</div>
+                  <h4 class="c-title" style="color:#F2F5F9;">Production Release Chronicle</h4>
+                </div>
+                <div class="c-pills" role="group" aria-label="Changelog tag filter">
+                  <button type="button" class="obs-pill active" data-obs-filter="all">All Releases</button>
+                  <button type="button" class="obs-pill" data-obs-filter="engine">Engine</button>
+                  <button type="button" class="obs-pill" data-obs-filter="performance">Performance</button>
+                  <button type="button" class="obs-pill" data-obs-filter="breaking">Breaking</button>
+                </div>
+              </div>
+
+              <div class="obs-feed">
+                <div class="obs-entry" data-obs-tags="engine performance breaking">
+                  <div>
+                    <div class="obs-date tabular">2026-12-10 · BUILD 4208</div>
+                    <div class="obs-ver tabular">v4.2.0</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                      <span style="font-family:var(--font-mono); font-size:9.5px; color:#34D399; background:rgba(52,211,153,0.12); padding:2px 6px; border-radius:3px;">ENGINE</span>
+                      <span style="font-family:var(--font-mono); font-size:9.5px; color:#38BDF8; background:rgba(56,189,248,0.12); padding:2px 6px; border-radius:3px;">PERF</span>
+                      <span style="font-family:var(--font-mono); font-size:9.5px; color:#F59E0B; background:rgba(245,158,11,0.14); padding:2px 6px; border-radius:3px;">1 BREAKING</span>
+                    </div>
+                    <div class="obs-cli">
+                      <span>npm i @vectra/rt@4.2</span>
+                      <button type="button" class="copy-mini" data-copy="npm i @vectraedge/runtime@4.2.0">Copy</button>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 style="font-size:17px; font-weight:600; color:#F2F5F9; margin-bottom:6px;">Sub-12ms Edge Routing and Zero-Copy Memory-Mapped HNSW Shards</h5>
+                    <p style="font-size:13px; color:#A9B4C6; margin-bottom:12px;">Replaces serialized inter-region gRPC hops with memory-mapped NVMe shard streaming, cutting global p99 vector query latency from 29.8 ms to 11.4 ms at 50k RPS.</p>
+                    <svg viewBox="0 0 540 112" width="100%" style="background:#0F1217; border:1px solid #232A38; border-radius:4px;" role="img" aria-label="P99 latency comparison chart">
+                      <line x1="42" y1="24" x2="516" y2="24" stroke="#232A38" stroke-dasharray="3 3"/>
+                      <line x1="42" y1="56" x2="516" y2="56" stroke="#232A38" stroke-dasharray="3 3"/>
+                      <line x1="42" y1="88" x2="516" y2="88" stroke="#323B4E"/>
+                      <text x="34" y="28" text-anchor="end" fill="#707D93" font-family="JetBrains Mono, monospace" font-size="9">35ms</text>
+                      <text x="34" y="60" text-anchor="end" fill="#707D93" font-family="JetBrains Mono, monospace" font-size="9">20ms</text>
+                      <text x="34" y="92" text-anchor="end" fill="#707D93" font-family="JetBrains Mono, monospace" font-size="9">5ms</text>
+                      <polyline points="62,64 176,52 290,41 404,31 498,25" fill="none" stroke="#707D93" stroke-width="1.8" stroke-dasharray="4 4"/>
+                      <polyline points="62,82 176,79 290,76 404,73 498,71" fill="none" stroke="#2DD4BF" stroke-width="2.4"/>
+                      <circle cx="498" cy="71" r="4" fill="#2DD4BF"/>
+                      <text x="488" y="21" text-anchor="end" fill="#A9B4C6" font-family="JetBrains Mono, monospace" font-size="9.5">v4.1: 29.8 ms</text>
+                      <text x="488" y="62" text-anchor="end" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">v4.2: 11.4 ms (-61.7%)</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="obs-entry" data-obs-tags="performance">
+                  <div>
+                    <div class="obs-date tabular">2026-11-26 · BUILD 4142</div>
+                    <div class="obs-ver tabular">v4.1.4</div>
+                    <div style="display:flex; gap:5px; margin-top:8px;">
+                      <span style="font-family:var(--font-mono); font-size:9.5px; color:#38BDF8; background:rgba(56,189,248,0.12); padding:2px 6px; border-radius:3px;">PERFORMANCE</span>
+                    </div>
+                    <div class="obs-cli">
+                      <span>npm i @vectra/rt@4.1.4</span>
+                      <button type="button" class="copy-mini" data-copy="npm i @vectraedge/runtime@4.1.4">Copy</button>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 style="font-size:17px; font-weight:600; color:#F2F5F9; margin-bottom:6px;">Deterministic Batch Ingestion With Adaptive Backpressure Controls</h5>
+                    <p style="font-size:13px; color:#A9B4C6;">Added token-bucket backpressure headers and parallel Parquet stream loaders delivering 148k vec/s ingest while keeping read p99 drift under 1.8%.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRICING & DUAL-CHANNEL CHECKOUT SECTION
+         ============================================================ -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" data-i18n="pricingEyebrow">ONE-TIME PAYMENT · LIFETIME USE · ZERO SUBSCRIPTION</div>
+            <h2 class="section-title" data-i18n="pricingTitle">Own the complete editorial skill suite once. Ship unlimited deliverables.</h2>
+            <p class="section-sub" data-i18n="pricingSub">Instant ZIP download with full source SKILL.md, design token sheets, production HTML examples, and automated Node.js quality gates.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- SKU 1: FOLIO PITCH DECK PRO -->
+          <article class="price-card">
+            <span class="price-badge" data-i18n="sku1Badge">SINGLE SKILL · PRESENTATIONS</span>
+            <h3 class="price-name">Folio Pitch Deck Pro</h3>
+            <p class="price-desc" data-i18n="sku1Desc">Swiss editorial investor decks, board operating reviews, and enterprise B2B ROI proposals.</p>
+            <div class="price-amount-wrap">
+              <div class="price-main tabular" data-price-sku="folio">$12</div>
+              <div class="price-alt tabular" data-price-alt-sku="folio">CN ¥49 · One-time</div>
+            </div>
+            <ul class="price-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku1F1">3 curated themes (Ivory Monograph, Obsidian Ledger, Stone Terracotta)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku1F2">8 slide archetypes + inline SVG ARR, Waterfall, Quadrant &amp; ROI charts</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku1F3">16:9 keyboard stage, Overview Grid (G), Speaker Notes (N) &amp; PDF Print</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku1F4">3 complete reference decks + verify-deck.mjs quality linter</span></li>
+            </ul>
+            <div class="checkout-stack">
+              <button type="button" class="btn btn-dark" data-checkout-sku="folio" data-checkout-primary="true" data-i18n="buyFolioPrimary">Buy Folio Pro — $12 (Creem)</button>
+              <div class="checkout-subrow">
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="folio" data-checkout-channel="gumroad">Gumroad ($12)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="folio" data-checkout-channel="mianbaoduo" data-i18n="btnMbdFolio">面包多 (¥49)</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SKU 3: 2-IN-1 BUNDLE (HIGHLIGHTED RECOMMENDED) -->
+          <article class="price-card featured">
+            <span class="price-badge" data-i18n="bundleBadge">RECOMMENDED · SAVE 27%</span>
+            <h3 class="price-name" data-i18n="bundleName">Founder Visual Ops Bundle</h3>
+            <p class="price-desc" data-i18n="bundleDesc">Both complete Pro skills in one pack—everything a founder or indie studio needs from fundraising deck to public product releases.</p>
+            <div class="price-amount-wrap">
+              <div class="price-main tabular" data-price-sku="bundle">$16</div>
+              <div class="price-alt tabular">
+                <span class="price-strike" data-price-strike="bundle">$21.90</span>
+                <span class="price-save" data-i18n="bundleSave">SAVE 27%</span>
+              </div>
+            </div>
+            <ul class="price-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="bundleF1">Complete Folio Pitch Deck Pro ($12 / ¥49 value)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="bundleF2">Complete Chronicle Release Hub Pro ($9.90 / ¥39 value)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="bundleF3">6 editorial themes + 7 real production HTML examples + 2 automated linters</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="bundleF4">Bilingual Quickstart (EN + 中文) &amp; 6 founder prompt blueprints</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="bundleF5">Commercial use license for unlimited client &amp; startup outputs</span></li>
+            </ul>
+            <div class="checkout-stack">
+              <button type="button" class="btn btn-primary" data-checkout-sku="bundle" data-checkout-primary="true" data-i18n="buyBundlePrimary">Get 2-in-1 Bundle — $16 (Creem)</button>
+              <div class="checkout-subrow">
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="bundle" data-checkout-channel="gumroad">Gumroad ($16)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="bundle" data-checkout-channel="mianbaoduo" data-i18n="btnMbdBundle">面包多 (¥69)</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SKU 2: CHRONICLE RELEASE HUB PRO -->
+          <article class="price-card">
+            <span class="price-badge" data-i18n="sku2Badge">SINGLE SKILL · PRODUCT RELEASES</span>
+            <h3 class="price-name">Chronicle Release Hub Pro</h3>
+            <p class="price-desc" data-i18n="sku2Desc">Interactive changelogs, public roadmap voting boards, seasonal launch monographs, and API migration hubs.</p>
+            <div class="price-amount-wrap">
+              <div class="price-main tabular" data-price-sku="chronicle">$9.90</div>
+              <div class="price-alt tabular" data-price-alt-sku="chronicle">CN ¥39 · One-time</div>
+            </div>
+            <ul class="price-features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku2F1">4 specialized modes: Changelog, Roadmap, Monograph &amp; API Migration</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku2F2">3 original themes (Obsidian Telemetry, Alabaster Press, Linen Atelier)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku2F3">Category filters, live upvote signals, Before/After switch &amp; SDK tabs</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku2F4">4 full examples + verify-chronicle.mjs linter + auto framework detection</span></li>
+            </ul>
+            <div class="checkout-stack">
+              <button type="button" class="btn btn-dark" data-checkout-sku="chronicle" data-checkout-primary="true" data-i18n="buyChroniclePrimary">Buy Chronicle Pro — $9.90 (Creem)</button>
+              <div class="checkout-subrow">
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="chronicle" data-checkout-channel="gumroad">Gumroad ($9.90)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="chronicle" data-checkout-channel="mianbaoduo" data-i18n="btnMbdChronicle">面包多 (¥39)</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- FREE LITE LEAD MAGNET STRIP -->
+        <div class="lead-banner" id="free-lite">
+          <div>
+            <div class="section-eyebrow" style="color:var(--accent-ochre); margin-bottom:4px;" data-i18n="liteEyebrow">100% FREE · MIT OPEN SOURCE LITE EDITIONS</div>
+            <h3 data-i18n="liteTitle">Want to test inside Claude Code or Cursor before buying?</h3>
+            <p data-i18n="liteDesc">Grab our Free Lite editions (1 base theme + 1 core scenario each) from our open-source repo. Upgrade anytime to Pro to unlock all 6 themes, 8 slide archetypes, 4 release modes, and full example suites.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-outline" data-checkout-sku="freeRepo" data-checkout-channel="github">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span data-i18n="liteBtn">Download Free Lite Packs</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS (3 STEPS)
+         ============================================================ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow" data-i18n="howEyebrow">30-SECOND INSTALLATION · ZERO BUILD CONFIG</div>
+            <h2 class="section-title" data-i18n="howTitle">Unzip once. Prompt in plain English or Chinese. Ship immediately.</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3 data-i18n="step1T">Drop into your skills folder</h3>
+            <p data-i18n="step1D">Extract the ZIP into your agent’s skills directory—no npm installs, no cloud login, no external API keys required.</p>
+            <div class="step-code">~/.claude/skills/folio-pitch-deck/</div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3 data-i18n="step2T">Give real numbers or git logs</h3>
+            <p data-i18n="step2D">Your agent auto-detects Next.js/Vue/Astro or outputs a single portable HTML file with exact Swiss typography and inline SVG visuals.</p>
+            <div class="step-code">"Use folio-pitch-deck in ivory-monograph..."</div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3 data-i18n="step3T">Verify &amp; publish in seconds</h3>
+            <p data-i18n="step3D">Run the bundled zero-dependency Node.js linter for 0-error hygiene, then export 16:9 PDF or deploy your release hub anywhere.</p>
+            <div class="step-code">node scripts/verify-deck.mjs deck.html</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ SECTION
+         ============================================================ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">FAQ</div>
+            <h2 class="section-title" data-i18n="faqTitle">Straight answers before you buy.</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4 data-i18n="faq1Q">Does this require any paid image or charting APIs?</h4>
+            <p data-i18n="faq1A">No. Every chart, schematic, icon, and layout is pure HTML/CSS and bespoke inline SVG. Your ongoing runtime cost is strictly $0.</p>
+          </div>
+          <div class="faq-item">
+            <h4 data-i18n="faq2Q">Will it work inside my existing Next.js or Vue project?</h4>
+            <p data-i18n="faq2A">Yes. Both skills inspect your repository first—outputting native React/Next.js, Vue/Nuxt, Svelte, or Astro components inside a repo, or a portable single-file HTML5 deliverable outside.</p>
+          </div>
+          <div class="faq-item">
+            <h4 data-i18n="faq3Q">What is the difference between Lite (Free) and Pro?</h4>
+            <p data-i18n="faq3A">Free Lite includes 1 base theme and 1 core scenario per skill so you can validate output quality in your own editor. Pro unlocks all 6 themes, 8 pitch deck archetypes, all 4 Chronicle release modes, full reference examples, and commercial client rights.</p>
+          </div>
+          <div class="faq-item">
+            <h4 data-i18n="faq4Q">Can I use generated decks and release pages for commercial clients?</h4>
+            <p data-i18n="faq4A">Yes. Everything your agent generates with these skills is 100% yours for fundraising, SaaS launches, and paid client engagements. Only reselling or redistributing the raw Pro skill package itself is prohibited.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon-inner">
+      <span>SKILL STUDIO · EDITORIAL-GRADE AI AGENT SKILLS · ZERO EXTERNAL DEPENDENCIES</span>
+      <span data-i18n="footerNote">Works with Claude Code, Cursor, OpenAI Codex &amp; Antigravity · Instant Digital Delivery</span>
+    </div>
+  </footer>
+
+  <!-- Checkout Config Preview Modal (shown only when a CHECKOUT_LINKS slot is empty) -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Checkout Link Ready to Connect</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-body" id="modalBody"></p>
+      <pre class="modal-code" id="modalCode"></pre>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-dark btn-sm" id="modalOkBtn" data-i18n="modalClose">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+     *  10-SECOND LAUNCH CONFIG: PASTE YOUR CHECKOUT LINKS HERE
+     *  Fill in your real Mianbaoduo / Creem / Gumroad URLs below.
+     *  Every button on the entire page updates automatically!
+     * ===================================================================== */
+    const CHECKOUT_LINKS = {
+      folio: {
+        mianbaoduo: '', // e.g. 'https://mianbaoduo.com/o/bread/folio-pitch-deck-pro'
+        creem: '',      // e.g. 'https://www.creem.io/payment/prod_folio'
+        gumroad: ''     // e.g. 'https://yourhandle.gumroad.com/l/folio-pitch-deck'
+      },
+      chronicle: {
+        mianbaoduo: '', // e.g. 'https://mianbaoduo.com/o/bread/chronicle-release-hub-pro'
+        creem: '',      // e.g. 'https://www.creem.io/payment/prod_chronicle'
+        gumroad: ''     // e.g. 'https://yourhandle.gumroad.com/l/chronicle-release-hub'
+      },
+      bundle: {
+        mianbaoduo: '', // e.g. 'https://mianbaoduo.com/o/bread/founder-visual-ops-bundle'
+        creem: '',      // e.g. 'https://www.creem.io/payment/prod_bundle'
+        gumroad: ''     // e.g. 'https://yourhandle.gumroad.com/l/founder-visual-ops-bundle'
+      },
+      freeRepo: {
+        github: 'https://github.com/glovenone/skill-studio-free'
+      }
+    };
+
+    /* =====================================================================
+     *  BILINGUAL DICTIONARY (EN / 中文)
+     * ===================================================================== */
+    const I18N = {
+      en: {
+        docTitle: 'Skill Studio — Editorial-Grade Agent Skills for Claude Code, Cursor & Codex',
+        brandEdition: 'EDITION 01 · AGENT SKILLS',
+        navFolio: 'Live Pitch Demo',
+        navChronicle: 'Live Release Hub',
+        navPricing: 'Pricing & Bundle',
+        navFree: 'Free Lite',
+        navFaq: 'FAQ',
+        navCta: 'Get 2-in-1 Bundle',
+        heroEyebrow: 'ZERO API COST · PUBLICATION-GRADE AGENT SKILLS',
+        heroTitle: 'Turn Claude Code &amp; Cursor into an <em>editorial design studio.</em>',
+        heroLead: 'Stop shipping generic purple-gradient AI slides and raw Markdown changelogs. Drop our original SKILL.md packs into your workspace and generate investor pitch decks, board reviews, public roadmaps, and release monographs with bespoke inline SVG charts and $0 external API cost.',
+        heroTryDemo: 'Try Interactive Demos Below',
+        heroGetBundle: 'Get 2-in-1 Pro Bundle ($16 / ¥69)',
+        heroFreeLite: 'Free Lite Packs',
+        ledgerTitle: 'STUDIO SPECIFICATION LEDGER',
+        ledgerK1: 'External API / Token Add-on Cost',
+        ledgerS1: 'Pure HTML/CSS + inline SVG · no image API keys',
+        ledgerK2: 'Curated Editorial Design Systems',
+        ledgerS2: '6 original light & dark palettes · zero AI slop',
+        ledgerK3: 'Production Reference Templates',
+        ledgerS3: '3 decks + 4 release hubs + 2 Node.js verifiers',
+        ledgerK4: 'Framework Auto-Adaptation',
+        ledgerS4: 'Next.js · React · Vue · Svelte · Astro · HTML5',
+        compatLabel: 'WORKS NATIVELY WITH STANDARD SKILL.MD AGENTS',
+        demoEyebrow: 'INTERACTIVE SANDBOX · CLICK TO TEST REAL OUTPUTS',
+        demoSectionTitle: 'Don’t guess from static mockups. Click through both skills live.',
+        demoSectionSub: 'Every chart, layout, filter, vote counter, and theme switch below is rendered with pure HTML/CSS and inline SVG—identical to what your coding agent outputs.',
+        folioHint: 'Switch 3 themes · Flip 16:9 slides · Toggle Grid (G) & Speaker Notes (N)',
+        folioJumpBuy: 'Pro Pack · $12 / ¥49',
+        btnPrev: 'Prev',
+        btnNext: 'Next',
+        btnGrid: 'Overview Grid (G)',
+        btnNotes: 'Speaker Notes (N)',
+        notesLabel: 'EXECUTIVE SPEAKER NOTES · ACTIVE SLIDE',
+        chronicleHint: 'Filter categories · Upvote roadmap items · Toggle Before/After metrics',
+        chronicleJumpBuy: 'Pro Pack · $9.90 / ¥39',
+        tabRoadmap: 'Public Roadmap + Votes',
+        tabMonograph: 'Before / After Monograph',
+        tabChangelog: 'Engineering Changelog',
+        totalSignals: 'Total Priority Signals:',
+        voteTip: 'Click any vote counter to register priority signal',
+        pricingEyebrow: 'ONE-TIME PAYMENT · LIFETIME USE · ZERO SUBSCRIPTION',
+        pricingTitle: 'Own the complete editorial skill suite once. Ship unlimited deliverables.',
+        pricingSub: 'Instant ZIP download with full source SKILL.md, design token sheets, production HTML examples, and automated Node.js quality gates.',
+        sku1Badge: 'SINGLE SKILL · PRESENTATIONS',
+        sku1Desc: 'Swiss editorial investor decks, board operating reviews, and enterprise B2B ROI proposals.',
+        sku1F1: '3 curated themes (Ivory Monograph, Obsidian Ledger, Stone Terracotta)',
+        sku1F2: '8 slide archetypes + inline SVG ARR, Waterfall, Quadrant & ROI charts',
+        sku1F3: '16:9 keyboard stage, Overview Grid (G), Speaker Notes (N) & PDF Print',
+        sku1F4: '3 complete reference decks + verify-deck.mjs quality linter',
+        buyFolioPrimary: 'Buy Folio Pro — $12 (Creem)',
+        btnMbdFolio: 'Mianbaoduo (¥49)',
+        bundleBadge: 'RECOMMENDED · SAVE 27%',
+        bundleName: 'Founder Visual Ops Bundle',
+        bundleDesc: 'Both complete Pro skills in one pack—everything a founder or indie studio needs from fundraising deck to public product releases.',
+        bundleSave: 'SAVE 27%',
+        bundleF1: 'Complete Folio Pitch Deck Pro ($12 / ¥49 value)',
+        bundleF2: 'Complete Chronicle Release Hub Pro ($9.90 / ¥39 value)',
+        bundleF3: '6 editorial themes + 7 real production HTML examples + 2 automated linters',
+        bundleF4: 'Bilingual Quickstart (EN + 中文) & 6 founder prompt blueprints',
+        bundleF5: 'Commercial use license for unlimited client & startup outputs',
+        buyBundlePrimary: 'Get 2-in-1 Bundle — $16 (Creem)',
+        btnMbdBundle: 'Mianbaoduo (¥69)',
+        sku2Badge: 'SINGLE SKILL · PRODUCT RELEASES',
+        sku2Desc: 'Interactive changelogs, public roadmap voting boards, seasonal launch monographs, and API migration hubs.',
+        sku2F1: '4 specialized modes: Changelog, Roadmap, Monograph & API Migration',
+        sku2F2: '3 original themes (Obsidian Telemetry, Alabaster Press, Linen Atelier)',
+        sku2F3: 'Category filters, live upvote signals, Before/After switch & SDK tabs',
+        sku2F4: '4 full examples + verify-chronicle.mjs linter + auto framework detection',
+        buyChroniclePrimary: 'Buy Chronicle Pro — $9.90 (Creem)',
+        btnMbdChronicle: 'Mianbaoduo (¥39)',
+        liteEyebrow: '100% FREE · MIT OPEN SOURCE LITE EDITIONS',
+        liteTitle: 'Want to test inside Claude Code or Cursor before buying?',
+        liteDesc: 'Grab our Free Lite editions (1 base theme + 1 core scenario each) from our open-source repo. Upgrade anytime to Pro to unlock all 6 themes, 8 slide archetypes, 4 release modes, and full example suites.',
+        liteBtn: 'Download Free Lite Packs',
+        howEyebrow: '30-SECOND INSTALLATION · ZERO BUILD CONFIG',
+        howTitle: 'Unzip once. Prompt in plain English or Chinese. Ship immediately.',
+        step1T: 'Drop into your skills folder',
+        step1D: 'Extract the ZIP into your agent’s skills directory—no npm installs, no cloud login, no external API keys required.',
+        step2T: 'Give real numbers or git logs',
+        step2D: 'Your agent auto-detects Next.js/Vue/Astro or outputs a single portable HTML file with exact Swiss typography and inline SVG visuals.',
+        step3T: 'Verify & publish in seconds',
+        step3D: 'Run the bundled zero-dependency Node.js linter for 0-error hygiene, then export 16:9 PDF or deploy your release hub anywhere.',
+        faqTitle: 'Straight answers before you buy.',
+        faq1Q: 'Does this require any paid image or charting APIs?',
+        faq1A: 'No. Every chart, schematic, icon, and layout is pure HTML/CSS and bespoke inline SVG. Your ongoing runtime cost is strictly $0.',
+        faq2Q: 'Will it work inside my existing Next.js or Vue project?',
+        faq2A: 'Yes. Both skills inspect your repository first—outputting native React/Next.js, Vue/Nuxt, Svelte, or Astro components inside a repo, or a portable single-file HTML5 deliverable outside.',
+        faq3Q: 'What is the difference between Lite (Free) and Pro?',
+        faq3A: 'Free Lite includes 1 base theme and 1 core scenario per skill so you can validate output quality in your own editor. Pro unlocks all 6 themes, 8 pitch deck archetypes, all 4 Chronicle release modes, full reference examples, and commercial client rights.',
+        faq4Q: 'Can I use generated decks and release pages for commercial clients?',
+        faq4A: 'Yes. Everything your agent generates with these skills is 100% yours for fundraising, SaaS launches, and paid client engagements. Only reselling or redistributing the raw Pro skill package itself is prohibited.',
+        footerNote: 'Works with Claude Code, Cursor, OpenAI Codex & Antigravity · Instant Digital Delivery',
+        modalClose: 'Got it'
+      },
+      zh: {
+        docTitle: 'Skill Studio — 出版物级 AI 编程代理技能包（Claude Code / Cursor / Codex）',
+        brandEdition: '第 01 辑 · AI 代理技能包',
+        navFolio: 'BP 演示体验',
+        navChronicle: '发布站体验',
+        navPricing: '价格与组合包',
+        navFree: '免费精简版',
+        navFaq: '常见问题',
+        navCta: '入手 2 合 1 组合包',
+        heroEyebrow: '零外部 API 费用 · 出版物级原创 AI AGENT 技能包',
+        heroTitle: '让 Claude Code 与 Cursor 秒变<em>出版级设计工作室。</em>',
+        heroLead: '告别千篇一律的紫渐变 AI PPT 和简陋 Markdown 更新日志。将原创 SKILL.md 技能包放入本地目录，一句话生成金融刊物级融资 BP、董事会复盘、互动产品路线图与版本发布专刊——全内联 SVG 图表，运行成本永远 $0。',
+        heroTryDemo: '立即在线交互试玩',
+        heroGetBundle: '入手 2 合 1 完整组合包（¥69 / $16）',
+        heroFreeLite: '免费精简版体验',
+        ledgerTitle: '产品核心规格清单',
+        ledgerK1: '额外 API / 生图积分费用',
+        ledgerS1: '纯 HTML/CSS + 内联 SVG · 无需任何第三方 Key',
+        ledgerK2: '原创出版物级设计主题',
+        ledgerS2: '6 套深浅原创配色系统 · 彻底杜绝廉价 AI 味',
+        ledgerK3: '真实可运行高定案例库',
+        ledgerS3: '3 套完整 BP + 4 套发布站 + 2 个自动化质检脚本',
+        ledgerK4: '仓库框架自动识别适配',
+        ledgerS4: 'Next.js · React · Vue · Svelte · Astro · 单文件 HTML',
+        compatLabel: '原生兼容所有主流 SKILL.MD 规范 AI 编程工具',
+        demoEyebrow: '真实交互试玩 · 所见即所得',
+        demoSectionTitle: '不用靠静态效果图脑补，现在就在网页里直接点着玩。',
+        demoSectionSub: '下方两套演示区的图表、翻页、总览网格、分类筛选、投票计数与指标对比全部由纯原生 HTML/CSS 与内联 SVG 渲染，与 AI 实际输出完全一致。',
+        folioHint: '切换 3 套主题 · 16:9 翻页 · 打开总览网格 (G) 与演讲备注 (N)',
+        folioJumpBuy: '单品 Pro 版 · ¥49 / $12',
+        btnPrev: '上一页',
+        btnNext: '下一页',
+        btnGrid: '总览网格 (G)',
+        btnNotes: '演讲备注 (N)',
+        notesLabel: '当前页高管演讲备注 · SPEAKER NOTES',
+        chronicleHint: '标签分类筛选 · 路线图实时投票 · 前后指标一键对比',
+        chronicleJumpBuy: '单品 Pro 版 · ¥39 / $9.90',
+        tabRoadmap: '公开路线图 + 投票',
+        tabMonograph: '版本专刊 + 前后对比',
+        tabChangelog: '极客更新日志 + 筛选',
+        totalSignals: '累计需求投票数：',
+        voteTip: '点击任意卡片右上角按钮体验实时投票计数',
+        pricingEyebrow: '一次买断 · 终身使用 · 无任何按月订阅',
+        pricingTitle: '花一杯咖啡的钱，让团队从此拥有出版级交付质感。',
+        pricingSub: '付款后即刻下载完整 ZIP 源码包，包含全套 SKILL.md、设计规范 Token、7 个生产级案例与零依赖质检脚本。',
+        sku1Badge: '单品技能包 · 演示文稿与提案',
+        sku1Desc: '瑞士排版美学融资 BP、季度董事会经营复盘与 B2B 大客户 ROI 商业提案。',
+        sku1F1: '3 套原创主题（象牙专刊 / 黑曜账本 / 陶土商业）',
+        sku1F2: '8 种版式原型 + ARR 增长、瀑布桥、四象限、回本曲线全内联 SVG 图表',
+        sku1F3: '16:9 键盘翻页、总览网格 (G)、演讲备注抽屉 (N) 与精准 PDF 打印',
+        sku1F4: '附赠 3 套完整成品演示案例 + verify-deck.mjs 自动质检脚本',
+        buyFolioPrimary: '面包多立即购买 — ¥49（微信/支付宝）',
+        btnMbdFolio: '海外 Creem ($12)',
+        bundleBadge: '强烈推荐 · 立省 ¥19（73 折）',
+        bundleName: '独立开发者 / 创始人视觉全套 2 合 1',
+        bundleDesc: '一次打包两套完整 Pro 技能，覆盖从“对外融资讲故事”到“产品发版秀肌肉”的全部高频视觉场景。',
+        bundleSave: '立省 27%',
+        bundleF1: '完整版 Folio Pitch Deck Pro（单买 ¥49 / $12）',
+        bundleF2: '完整版 Chronicle Release Hub Pro（单买 ¥39 / $9.90）',
+        bundleF3: '全部 6 套主题 + 7 个完整 HTML 案例 + 2 个自动化质检脚本',
+        bundleF4: '专属中英双语 3 分钟上手指南 + 6 组开箱即用高转化 Prompt',
+        bundleF5: '商业使用授权：可用于无限次融资、官网上线及甲方付费交付',
+        buyBundlePrimary: '面包多入手 2 合 1 组合包 — ¥69',
+        btnMbdBundle: '海外 Creem ($16)',
+        sku2Badge: '单品技能包 · 发版与产品运营',
+        sku2Desc: '互动产品更新日志、公开投票路线图、季度发版专刊与多语言 API 迁移中心。',
+        sku2F1: '4 大专用模式：更新日志 / 投票路线图 / 发版专刊 / API 迁移指南',
+        sku2F2: '3 套原创主题（黑曜遥测 / 雪花报刊 / 亚麻画册）',
+        sku2F3: '内置分类筛选、实时点赞投票、前后指标切换与多语言 SDK 代码标签',
+        sku2F4: '附赠 4 套完整案例 + verify-chronicle.mjs 质检 + 自动框架识别',
+        buyChroniclePrimary: '面包多立即购买 — ¥39（微信/支付宝）',
+        btnMbdChronicle: '海外 Creem ($9.90)',
+        liteEyebrow: '100% 免费开源 · MIT 精简体验版',
+        liteTitle: '想先在自己的 Claude Code / Cursor 里实测效果？',
+        liteDesc: '欢迎直接免费领取两套 Lite 精简版（每套含 1 个基础主题与 1 个核心场景），跑顺手后再升级完整 Pro 版解锁全部 6 套主题、全套图表与完整案例。',
+        liteBtn: '免费领取 Lite 精简版',
+        howEyebrow: '30 秒即装即用 · 零配置负担',
+        howTitle: '解压放进技能目录，用中英文提需求，30 秒交付成品。',
+        step1T: '解压放入本地技能目录',
+        step1D: '将下载的 ZIP 解压到 Claude Code / Cursor 的 skills 目录，无需 npm 安装或登录任何第三方平台。',
+        step2T: '输入真实数据或 Git 记录',
+        step2D: 'AI 自动识别当前项目框架（Next.js/Vue/Astro）或输出可独立分享的单文件 HTML5，严格执行防 AI 味规范。',
+        step3T: '自动质检并一键发布',
+        step3D: '运行内置零依赖 Node.js 质检脚本确保 0 报错，随后导出高清 16:9 PDF 或 0 元部署到公开站点。',
+        faqTitle: '购买前你最关心的 4 个问题。',
+        faq1Q: '需要额外购买生图 API、图表库会员或付费接口吗？',
+        faq1A: '完全不需要。所有图表、架构图、矢量图标与交互脚本均为纯原生 HTML/CSS + 内联 SVG，后续使用成本永远为 0 元。',
+        faq2Q: '可以在我现有的 Next.js / React / Vue 项目里直接用吗？',
+        faq2A: '完全支持。两套技能都会先检测你当前工作区框架，在项目中直接输出对应框架组件，在空目录则输出独立可分享的单文件 HTML。',
+        faq3Q: '免费精简版（Lite）和完整 Pro 版有什么区别？',
+        faq3A: '免费 Lite 版每套保留 1 个基础主题与 1 个核心场景，方便零成本验证效果；Pro 版解锁全部 6 套高定主题、8 种 BP 原型、4 种发布站模式、全部 7 套完整案例及商业交付授权。',
+        faq4Q: '生成出来的 PPT 和产品发布页可以商用或交给甲方吗？',
+        faq4A: '可以！使用本技能包生成的所有演示文稿、产品官网页面与客户报告均 100% 归你商用，仅禁止将 Pro 技能包源码本身二次倒卖或公开分发。',
+        footerNote: '兼容 Claude Code · Cursor · Codex · Antigravity · 付款即得源码包',
+        modalClose: '我知道了'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentSlide = 0;
+    let isGridOpen = false;
+    let isNotesOpen = false;
+
+    const PRICE_DISPLAY = {
+      en: {
+        folio: { main: '$12', alt: 'CN ¥49 · One-time' },
+        chronicle: { main: '$9.90', alt: 'CN ¥39 · One-time' },
+        bundle: { main: '$16', strike: '$21.90' }
+      },
+      zh: {
+        folio: { main: '¥49', alt: '海外 $12 · 一次买断' },
+        chronicle: { main: '¥39', alt: '海外 $9.90 · 一次买断' },
+        bundle: { main: '¥69', strike: '¥88' }
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'zh' ? 'zh' : 'en';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.title = I18N[currentLang].docTitle;
+      try { localStorage.setItem('skill_studio_lang', currentLang); } catch (_) {}
+
+      document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.langBtn === currentLang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (I18N[currentLang][key]) el.innerHTML = I18N[currentLang][key];
+      });
+
+      // Update currency emphasis
+      document.querySelector('[data-price-sku="folio"]').textContent = PRICE_DISPLAY[currentLang].folio.main;
+      document.querySelector('[data-price-alt-sku="folio"]').textContent = PRICE_DISPLAY[currentLang].folio.alt;
+      document.querySelector('[data-price-sku="chronicle"]').textContent = PRICE_DISPLAY[currentLang].chronicle.main;
+      document.querySelector('[data-price-alt-sku="chronicle"]').textContent = PRICE_DISPLAY[currentLang].chronicle.alt;
+      document.querySelector('[data-price-sku="bundle"]').textContent = PRICE_DISPLAY[currentLang].bundle.main;
+      document.querySelector('[data-price-strike="bundle"]').textContent = PRICE_DISPLAY[currentLang].bundle.strike;
+
+      // Map primary & secondary channels per language
+      document.querySelectorAll('[data-checkout-primary="true"]').forEach((btn) => {
+        btn.dataset.checkoutChannel = currentLang === 'zh' ? 'mianbaoduo' : 'creem';
+      });
+      // Swap secondary button channel between mianbaoduo and creem
+      const secMap = {
+        folio: currentLang === 'zh' ? 'creem' : 'mianbaoduo',
+        chronicle: currentLang === 'zh' ? 'creem' : 'mianbaoduo',
+        bundle: currentLang === 'zh' ? 'creem' : 'mianbaoduo'
+      };
+      document.querySelectorAll('[data-i18n^="btnMbd"]').forEach((btn) => {
+        const sku = btn.dataset.checkoutSku;
+        if (secMap[sku]) btn.dataset.checkoutChannel = secMap[sku];
+      });
+
+      updateSpeakerNotes();
+    }
+
+    /* =====================================================================
+     *  DEMO 1: FOLIO PITCH DECK CONTROLLER
+     * ===================================================================== */
+    const slides = Array.from(document.querySelectorAll('#folioLogicalStage .f-slide'));
+    const folioStageOuter = document.getElementById('folioStageOuter');
+    const folioLogicalStage = document.getElementById('folioLogicalStage');
+    const folioGridView = document.getElementById('folioGridView');
+    const folioCounter = document.getElementById('folioCounter');
+    const folioNotesBox = document.getElementById('folioNotesBox');
+    const folioNotesText = document.getElementById('folioNotesText');
+    const folioGridBtn = document.getElementById('folioGridBtn');
+    const folioNotesBtn = document.getElementById('folioNotesBtn');
+
+    function scaleFolioStage() {
+      const w = folioStageOuter.clientWidth;
+      if (!w) return;
+      const scale = w / 1200;
+      folioLogicalStage.style.transform = `scale(${scale})`;
+    }
+
+    function updateSpeakerNotes() {
+      const active = slides[currentSlide];
+      if (!active) return;
+      folioNotesText.textContent = currentLang === 'zh' ? active.dataset.notesZh : active.dataset.notesEn;
+    }
+
+    function renderFolioSlide(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      document.querySelectorAll('#folioDots .folio-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      folioCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      updateSpeakerNotes();
+      if (isGridOpen) buildFolioGrid();
+    }
+
+    function buildFolioGrid() {
+      folioGridView.innerHTML = '';
+      slides.forEach((s, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'folio-thumb-card' + (i === currentSlide ? ' current' : '');
+        const stageWrap = document.createElement('div');
+        stageWrap.className = 'folio-thumb-stage';
+        const clone = s.cloneNode(true);
+        clone.classList.add('active');
+        clone.style.position = 'absolute';
+        clone.style.top = '0';
+        clone.style.left = '0';
+        clone.style.transformOrigin = 'top left';
+        stageWrap.appendChild(clone);
+        const cap = document.createElement('div');
+        cap.className = 'folio-thumb-cap';
+        cap.innerHTML = `<span>${s.dataset.slideTitle}</span><span>${i === currentSlide ? 'ACTIVE' : 'OPEN →'}</span>`;
+        card.appendChild(stageWrap);
+        card.appendChild(cap);
+        card.addEventListener('click', () => {
+          toggleFolioGrid(false);
+          renderFolioSlide(i);
+        });
+        folioGridView.appendChild(card);
+      });
+      scaleGridThumbs();
+    }
+
+    function scaleGridThumbs() {
+      folioGridView.querySelectorAll('.folio-thumb-stage').forEach((wrap) => {
+        const w = wrap.clientWidth;
+        const slideEl = wrap.querySelector('.f-slide');
+        if (w && slideEl) slideEl.style.transform = `scale(${w / 1200})`;
+      });
+    }
+
+    function toggleFolioGrid(force) {
+      isGridOpen = typeof force === 'boolean' ? force : !isGridOpen;
+      folioGridBtn.classList.toggle('active', isGridOpen);
+      folioStageOuter.style.display = isGridOpen ? 'none' : 'block';
+      folioGridView.classList.toggle('open', isGridOpen);
+      if (isGridOpen) {
+        buildFolioGrid();
+        requestAnimationFrame(scaleGridThumbs);
+      } else {
+        requestAnimationFrame(scaleFolioStage);
+      }
+    }
+
+    function toggleFolioNotes(force) {
+      isNotesOpen = typeof force === 'boolean' ? force : !isNotesOpen;
+      folioNotesBtn.classList.toggle('active', isNotesOpen);
+      folioNotesBox.classList.toggle('open', isNotesOpen);
+      updateSpeakerNotes();
+    }
+
+    document.getElementById('folioPrevBtn').addEventListener('click', () => { toggleFolioGrid(false); renderFolioSlide(currentSlide - 1); });
+    document.getElementById('folioNextBtn').addEventListener('click', () => { toggleFolioGrid(false); renderFolioSlide(currentSlide + 1); });
+    document.querySelectorAll('#folioDots .folio-dot').forEach((dot) => {
+      dot.addEventListener('click', () => { toggleFolioGrid(false); renderFolioSlide(Number(dot.dataset.goto)); });
+    });
+    folioGridBtn.addEventListener('click', () => toggleFolioGrid());
+    folioNotesBtn.addEventListener('click', () => toggleFolioNotes());
+
+    document.querySelectorAll('[data-set-folio-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.setFolioTheme;
+        document.getElementById('folioDemoRoot').dataset.folioTheme = theme;
+        document.querySelectorAll('[data-set-folio-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (isGridOpen) buildFolioGrid();
+      });
+    });
+
+    /* =====================================================================
+     *  DEMO 2: CHRONICLE RELEASE HUB CONTROLLER
+     * ===================================================================== */
+    const chronicleUrls = {
+      roadmap: 'chronicle-release-hub / 02-b2b-public-roadmap.html',
+      monograph: 'chronicle-release-hub / 03-fintech-release-monograph.html',
+      changelog: 'chronicle-release-hub / 01-ai-engine-changelog.html'
+    };
+
+    document.querySelectorAll('[data-c-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.cTab;
+        document.querySelectorAll('[data-c-tab]').forEach((t) => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.chronicle-panel').forEach((p) => p.classList.toggle('active', p.id === `cPanel-${key}`));
+        document.getElementById('chronicleUrl').textContent = chronicleUrls[key];
+      });
+    });
+
+    // Roadmap Category Filters
+    document.querySelectorAll('[data-r-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.rFilter;
+        document.querySelectorAll('[data-r-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#cPanel-roadmap .r-card').forEach((card) => {
+          const match = cat === 'all' || card.dataset.rCat === cat;
+          card.classList.toggle('hidden-item', !match);
+        });
+      });
+    });
+
+    // Roadmap Interactive Upvote Signals
+    const voteState = {};
+    function recalcVotes() {
+      let total = 0;
+      document.querySelectorAll('.vote-btn').forEach((btn) => {
+        const base = Number(btn.dataset.base);
+        const voted = !!voteState[btn.dataset.voteId];
+        const count = base + (voted ? 1 : 0);
+        btn.querySelector('.vote-num').textContent = count;
+        btn.classList.toggle('voted', voted);
+        btn.setAttribute('aria-pressed', String(voted));
+        total += count;
+      });
+      document.getElementById('totalVotesCount').textContent = total.toLocaleString('en-US');
+    }
+    document.querySelectorAll('.vote-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.voteId;
+        voteState[id] = !voteState[id];
+        recalcVotes();
+      });
+    });
+
+    // Monograph Before / After Benchmark Toggle
+    const MONO_DATA = {
+      before: {
+        recon: '4h 20m', reconSub: 'Manual end-of-day CSV batch',
+        fx: '34 bps', fxSub: 'Tier-2 correspondent bank wire',
+        win: 'Cutoff 16:00', winSub: 'Idle cash trapped over weekends',
+        audit: '12.4%', auditSub: 'Quarterly manual sample review',
+        pill: 'LEGACY BATCH · MANUAL CUTOFF',
+        foot: 'v7.4 legacy: Finance teams manually reconcile subsidiary balances before 16:00 local cutoff.'
+      },
+      after: {
+        recon: '3m 10s', reconSub: '-98.8% vs manual batch',
+        fx: '9 bps', fxSub: 'Direct interbank routing',
+        win: '24/7 Live', winSub: '14 local instant rails',
+        audit: '100.0%', auditSub: 'Signed SHA-256 ledger',
+        pill: 'AUTO-SWEEP ACTIVE · 15M CADENCE',
+        foot: 'v8.0 active: Zero-touch NetSuite & SAP journal posting attached to every intercompany sweep.'
+      }
+    };
+    document.querySelectorAll('[data-compare]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.compare;
+        const d = MONO_DATA[mode];
+        document.querySelectorAll('[data-compare]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('mk-recon').textContent = d.recon;
+        document.getElementById('mk-recon-sub').textContent = d.reconSub;
+        document.getElementById('mk-fx').textContent = d.fx;
+        document.getElementById('mk-fx-sub').textContent = d.fxSub;
+        document.getElementById('mk-win').textContent = d.win;
+        document.getElementById('mk-win-sub').textContent = d.winSub;
+        document.getElementById('mk-audit').textContent = d.audit;
+        document.getElementById('mk-audit-sub').textContent = d.auditSub;
+        document.querySelectorAll('.mono-kpi-sub').forEach((s) => s.classList.toggle('before', mode === 'before'));
+        const pill = document.getElementById('monoStatusPill');
+        pill.textContent = d.pill;
+        pill.style.color = mode === 'before' ? '#B45309' : '#14532D';
+        pill.style.background = mode === 'before' ? 'rgba(180,83,9,0.12)' : 'rgba(20,83,45,0.10)';
+        document.getElementById('monoFootnote').textContent = d.foot;
+      });
+    });
+
+    // Changelog Tag Filter + Copy CLI
+    document.querySelectorAll('[data-obs-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.obsFilter;
+        document.querySelectorAll('[data-obs-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#cPanel-changelog .obs-entry').forEach((entry) => {
+          const tags = (entry.dataset.obsTags || '').split(' ');
+          entry.classList.toggle('hidden-item', tag !== 'all' && !tags.includes(tag));
+        });
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const txt = btn.dataset.copy;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+
+    /* =====================================================================
+     *  CHECKOUT ROUTING (DRIVEN BY TOP CHECKOUT_LINKS OBJECT)
+     * ===================================================================== */
+    const modal = document.getElementById('checkoutModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalCode = document.getElementById('modalCode');
+
+    function openCheckoutModal(sku, channel) {
+      const isZh = currentLang === 'zh';
+      modalTitle.textContent = isZh ? '收款链接待绑定（10 秒即可生效）' : 'Checkout Slot Ready to Connect';
+      modalBody.textContent = isZh
+        ? `当前为上线前预览状态。只需在 index.html 顶部的 CHECKOUT_LINKS.${sku}.${channel} 填入你的真实商品链接，全站对应按钮即可直接跳转收款。`
+        : `Storefront preview mode: paste your live ${channel} URL into CHECKOUT_LINKS.${sku}.${channel} at the top of index.html to activate instant checkout globally.`;
+      modalCode.textContent = `CHECKOUT_LINKS.${sku}.${channel} = 'https://your-${channel}-checkout-url';`;
+      modal.classList.add('open');
+    }
+
+    document.querySelectorAll('[data-checkout-sku]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sku = btn.dataset.checkoutSku;
+        const channel = btn.dataset.checkoutChannel || (currentLang === 'zh' ? 'mianbaoduo' : 'creem');
+        const url = CHECKOUT_LINKS[sku] && CHECKOUT_LINKS[sku][channel];
+        if (url && /^https?:\/\//i.test(url.trim())) {
+          window.open(url.trim(), '_blank', 'noopener,noreferrer');
+        } else {
+          openCheckoutModal(sku, channel);
+        }
+      });
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('modalOkBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // Language buttons
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.langBtn));
+    });
+
+    // Keyboard shortcuts for Folio Demo (G = Grid, N = Notes)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'g' || e.key === 'G') toggleFolioGrid();
+      if (e.key === 'n' || e.key === 'N') toggleFolioNotes();
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    // Init
+    window.addEventListener('resize', () => { scaleFolioStage(); if (isGridOpen) scaleGridThumbs(); });
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('skill_studio_lang') || 'en'; } catch (_) {}
+    applyLanguage(paramLang === 'zh' || paramLang === 'en' ? paramLang : savedLang);
+    renderFolioSlide(0);
+    scaleFolioStage();
+    setTimeout(scaleFolioStage, 120);
+  </script>
+</body>
+</html>
