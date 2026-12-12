@@ -9,22 +9,22 @@ Open `index.html`, find `const CHECKOUT_LINKS = { ... }` near the top of `<scrip
 ```js
 const CHECKOUT_LINKS = {
   folio: {
-    mianbaoduo: 'https://mianbaoduo.com/o/bread/...',
-    creem: 'https://www.creem.io/payment/...',
-    gumroad: 'https://yourhandle.gumroad.com/l/folio-pitch-deck'
+    gumroad: 'https://glovenone.gumroad.com/l/folio-pitch-deck-pro',
+    crypto: 'https://nowpayments.io/payment/?iid=4714676578',
+    mianbaoduo: ''
   },
   chronicle: {
-    mianbaoduo: 'https://mianbaoduo.com/o/bread/...',
-    creem: 'https://www.creem.io/payment/...',
-    gumroad: 'https://yourhandle.gumroad.com/l/chronicle-release-hub'
+    gumroad: 'https://glovenone.gumroad.com/l/chronicle-release-hub-pro',
+    crypto: 'https://nowpayments.io/payment/?iid=5273510543',
+    mianbaoduo: ''
   },
   bundle: {
-    mianbaoduo: 'https://mianbaoduo.com/o/bread/...',
-    creem: 'https://www.creem.io/payment/...',
-    gumroad: 'https://yourhandle.gumroad.com/l/founder-visual-ops-bundle'
+    gumroad: 'https://glovenone.gumroad.com/l/founder-visual-ops-bundle',
+    crypto: 'https://nowpayments.io/payment/?iid=4804772261',
+    mianbaoduo: ''
   },
   freeRepo: {
-    github: 'https://github.com/YOUR_HANDLE/skill-studio-free'
+    github: 'https://github.com/glovenone/skill-studio-free'
   }
 };
 ```

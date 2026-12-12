@@ -493,6 +493,7 @@
 
     .checkout-stack { display: flex; flex-direction: column; gap: 8px; }
     .checkout-subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .checkout-subrow.single { grid-template-columns: 1fr; }
     .price-card.featured .btn-primary { background: #2DD4BF; color: #0B1014; border-color: #2DD4BF; }
     .price-card.featured .btn-primary:hover { background: #5EEAD4; border-color: #5EEAD4; }
     .price-card.featured .btn-outline { background: rgba(255,255,255,0.06); color: #F4F1EA; border-color: rgba(255,255,255,0.2); }
@@ -1386,10 +1387,10 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku1F4">3 complete reference decks + verify-deck.mjs quality linter</span></li>
             </ul>
             <div class="checkout-stack">
-              <button type="button" class="btn btn-dark" data-checkout-sku="folio" data-checkout-primary="true" data-i18n="buyFolioPrimary">Buy Folio Pro — $12 (Creem)</button>
+              <button type="button" class="btn btn-dark" data-checkout-sku="folio" data-checkout-primary="true" data-i18n="buyFolioPrimary">Buy Folio Pro — $12 (Card / PayPal)</button>
               <div class="checkout-subrow">
-                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="folio" data-checkout-channel="gumroad">Gumroad ($12)</button>
-                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="folio" data-checkout-channel="mianbaoduo" data-i18n="btnMbdFolio">面包多 (¥49)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="folio" data-checkout-channel="crypto" data-i18n="btnCryptoFolio">Pay with USDT / Crypto ($12)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="folio" data-checkout-channel="mianbaoduo" data-optional-channel="mianbaoduo" data-i18n="btnMbdFolio">Mianbaoduo (¥49)</button>
               </div>
             </div>
           </article>
@@ -1414,10 +1415,10 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="bundleF5">Commercial use license for unlimited client &amp; startup outputs</span></li>
             </ul>
             <div class="checkout-stack">
-              <button type="button" class="btn btn-primary" data-checkout-sku="bundle" data-checkout-primary="true" data-i18n="buyBundlePrimary">Get 2-in-1 Bundle — $16 (Creem)</button>
+              <button type="button" class="btn btn-primary" data-checkout-sku="bundle" data-checkout-primary="true" data-i18n="buyBundlePrimary">Get 2-in-1 Bundle — $16 (Card / PayPal)</button>
               <div class="checkout-subrow">
-                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="bundle" data-checkout-channel="gumroad">Gumroad ($16)</button>
-                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="bundle" data-checkout-channel="mianbaoduo" data-i18n="btnMbdBundle">面包多 (¥69)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="bundle" data-checkout-channel="crypto" data-i18n="btnCryptoBundle">Pay with USDT / Crypto ($16)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="bundle" data-checkout-channel="mianbaoduo" data-optional-channel="mianbaoduo" data-i18n="btnMbdBundle">Mianbaoduo (¥69)</button>
               </div>
             </div>
           </article>
@@ -1438,10 +1439,10 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="sku2F4">4 full examples + verify-chronicle.mjs linter + auto framework detection</span></li>
             </ul>
             <div class="checkout-stack">
-              <button type="button" class="btn btn-dark" data-checkout-sku="chronicle" data-checkout-primary="true" data-i18n="buyChroniclePrimary">Buy Chronicle Pro — $9.90 (Creem)</button>
+              <button type="button" class="btn btn-dark" data-checkout-sku="chronicle" data-checkout-primary="true" data-i18n="buyChroniclePrimary">Buy Chronicle Pro — $9.90 (Card / PayPal)</button>
               <div class="checkout-subrow">
-                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="chronicle" data-checkout-channel="gumroad">Gumroad ($9.90)</button>
-                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="chronicle" data-checkout-channel="mianbaoduo" data-i18n="btnMbdChronicle">面包多 (¥39)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="chronicle" data-checkout-channel="crypto" data-i18n="btnCryptoChronicle">Pay with USDT / Crypto ($9.90)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-checkout-sku="chronicle" data-checkout-channel="mianbaoduo" data-optional-channel="mianbaoduo" data-i18n="btnMbdChronicle">Mianbaoduo (¥39)</button>
               </div>
             </div>
           </article>
@@ -1558,24 +1559,24 @@
   <script>
     /* =====================================================================
      *  10-SECOND LAUNCH CONFIG: PASTE YOUR CHECKOUT LINKS HERE
-     *  Fill in your real Mianbaoduo / Creem / Gumroad URLs below.
+     *  Fill in your live Gumroad / NOWPayments (Crypto) / Mianbaoduo URLs.
      *  Every button on the entire page updates automatically!
      * ===================================================================== */
     const CHECKOUT_LINKS = {
       folio: {
-        mianbaoduo: '', // 待面包多创作者审核通过后补填
-        creem: 'https://www.creem.io/product/prod_3J5LvhT8npaZrmU1wUeO9i',
-        gumroad: 'https://glovenone.gumroad.com/l/folio-pitch-deck-pro'
+        gumroad: 'https://glovenone.gumroad.com/l/folio-pitch-deck-pro',
+        crypto: 'https://nowpayments.io/payment/?iid=4714676578',
+        mianbaoduo: '' // 可选：后续如上线面包多，填入链接后自动显示国内直购入口
       },
       chronicle: {
-        mianbaoduo: '', // 待面包多创作者审核通过后补填
-        creem: 'https://www.creem.io/product/prod_1PKOO6WgcpKvPZjAcQmflC',
-        gumroad: 'https://glovenone.gumroad.com/l/chronicle-release-hub-pro'
+        gumroad: 'https://glovenone.gumroad.com/l/chronicle-release-hub-pro',
+        crypto: 'https://nowpayments.io/payment/?iid=5273510543',
+        mianbaoduo: '' // 可选：后续如上线面包多，填入链接后自动显示国内直购入口
       },
       bundle: {
-        mianbaoduo: '', // 待面包多创作者审核通过后补填
-        creem: 'https://www.creem.io/product/prod_3rIbo5ooribRPiaEHFiBvU',
-        gumroad: 'https://glovenone.gumroad.com/l/founder-visual-ops-bundle'
+        gumroad: 'https://glovenone.gumroad.com/l/founder-visual-ops-bundle',
+        crypto: 'https://nowpayments.io/payment/?iid=4804772261',
+        mianbaoduo: '' // 可选：后续如上线面包多，填入链接后自动显示国内直购入口
       },
       freeRepo: {
         github: 'https://github.com/glovenone/skill-studio-free'
@@ -1637,7 +1638,8 @@
         sku1F2: '8 slide archetypes + inline SVG ARR, Waterfall, Quadrant & ROI charts',
         sku1F3: '16:9 keyboard stage, Overview Grid (G), Speaker Notes (N) & PDF Print',
         sku1F4: '3 complete reference decks + verify-deck.mjs quality linter',
-        buyFolioPrimary: 'Buy Folio Pro — $12 (Creem)',
+        buyFolioPrimary: 'Buy Folio Pro — $12 (Card / PayPal)',
+        btnCryptoFolio: 'Pay with USDT / Crypto ($12)',
         btnMbdFolio: 'Mianbaoduo (¥49)',
         bundleBadge: 'RECOMMENDED · SAVE 27%',
         bundleName: 'Founder Visual Ops Bundle',
@@ -1648,7 +1650,8 @@
         bundleF3: '6 editorial themes + 7 real production HTML examples + 2 automated linters',
         bundleF4: 'Bilingual Quickstart (EN + 中文) & 6 founder prompt blueprints',
         bundleF5: 'Commercial use license for unlimited client & startup outputs',
-        buyBundlePrimary: 'Get 2-in-1 Bundle — $16 (Creem)',
+        buyBundlePrimary: 'Get 2-in-1 Bundle — $16 (Card / PayPal)',
+        btnCryptoBundle: 'Pay with USDT / Crypto ($16)',
         btnMbdBundle: 'Mianbaoduo (¥69)',
         sku2Badge: 'SINGLE SKILL · PRODUCT RELEASES',
         sku2Desc: 'Interactive changelogs, public roadmap voting boards, seasonal launch monographs, and API migration hubs.',
@@ -1656,7 +1659,8 @@
         sku2F2: '3 original themes (Obsidian Telemetry, Alabaster Press, Linen Atelier)',
         sku2F3: 'Category filters, live upvote signals, Before/After switch & SDK tabs',
         sku2F4: '4 full examples + verify-chronicle.mjs linter + auto framework detection',
-        buyChroniclePrimary: 'Buy Chronicle Pro — $9.90 (Creem)',
+        buyChroniclePrimary: 'Buy Chronicle Pro — $9.90 (Card / PayPal)',
+        btnCryptoChronicle: 'Pay with USDT / Crypto ($9.90)',
         btnMbdChronicle: 'Mianbaoduo (¥39)',
         liteEyebrow: '100% FREE · MIT OPEN SOURCE LITE EDITIONS',
         liteTitle: 'Want to test inside Claude Code or Cursor before buying?',
@@ -1733,8 +1737,10 @@
         sku1F2: '8 种版式原型 + ARR 增长、瀑布桥、四象限、回本曲线全内联 SVG 图表',
         sku1F3: '16:9 键盘翻页、总览网格 (G)、演讲备注抽屉 (N) 与精准 PDF 打印',
         sku1F4: '附赠 3 套完整成品演示案例 + verify-deck.mjs 自动质检脚本',
-        buyFolioPrimary: '面包多立即购买 — ¥49（微信/支付宝）',
-        btnMbdFolio: '海外 Creem ($12)',
+        buyFolioPrimary: 'Gumroad 立即购买 — $12（卡 / PayPal）',
+        buyFolioPrimaryMbd: '面包多立即购买 — ¥49（微信/支付宝）',
+        btnCryptoFolio: 'USDT / 加密支付 ($12)',
+        btnMbdFolio: 'Gumroad ($12)',
         bundleBadge: '强烈推荐 · 立省 ¥19（73 折）',
         bundleName: '独立开发者 / 创始人视觉全套 2 合 1',
         bundleDesc: '一次打包两套完整 Pro 技能，覆盖从“对外融资讲故事”到“产品发版秀肌肉”的全部高频视觉场景。',
@@ -1744,16 +1750,20 @@
         bundleF3: '全部 6 套主题 + 7 个完整 HTML 案例 + 2 个自动化质检脚本',
         bundleF4: '专属中英双语 3 分钟上手指南 + 6 组开箱即用高转化 Prompt',
         bundleF5: '商业使用授权：可用于无限次融资、官网上线及甲方付费交付',
-        buyBundlePrimary: '面包多入手 2 合 1 组合包 — ¥69',
-        btnMbdBundle: '海外 Creem ($16)',
+        buyBundlePrimary: 'Gumroad 入手 2 合 1 — $16（卡 / PayPal）',
+        buyBundlePrimaryMbd: '面包多入手 2 合 1 组合包 — ¥69',
+        btnCryptoBundle: 'USDT / 加密支付 ($16)',
+        btnMbdBundle: 'Gumroad ($16)',
         sku2Badge: '单品技能包 · 发版与产品运营',
         sku2Desc: '互动产品更新日志、公开投票路线图、季度发版专刊与多语言 API 迁移中心。',
         sku2F1: '4 大专用模式：更新日志 / 投票路线图 / 发版专刊 / API 迁移指南',
         sku2F2: '3 套原创主题（黑曜遥测 / 雪花报刊 / 亚麻画册）',
         sku2F3: '内置分类筛选、实时点赞投票、前后指标切换与多语言 SDK 代码标签',
         sku2F4: '附赠 4 套完整案例 + verify-chronicle.mjs 质检 + 自动框架识别',
-        buyChroniclePrimary: '面包多立即购买 — ¥39（微信/支付宝）',
-        btnMbdChronicle: '海外 Creem ($9.90)',
+        buyChroniclePrimary: 'Gumroad 立即购买 — $9.90（卡 / PayPal）',
+        buyChroniclePrimaryMbd: '面包多立即购买 — ¥39（微信/支付宝）',
+        btnCryptoChronicle: 'USDT / 加密支付 ($9.90)',
+        btnMbdChronicle: 'Gumroad ($9.90)',
         liteEyebrow: '100% 免费开源 · MIT 精简体验版',
         liteTitle: '想先在自己的 Claude Code / Cursor 里实测效果？',
         liteDesc: '欢迎直接免费领取两套 Lite 精简版（每套含 1 个基础主题与 1 个核心场景），跑顺手后再升级完整 Pro 版解锁全部 6 套主题、全套图表与完整案例。',
@@ -1816,27 +1826,50 @@
         if (I18N[currentLang][key]) el.innerHTML = I18N[currentLang][key];
       });
 
-      // Update currency emphasis
-      document.querySelector('[data-price-sku="folio"]').textContent = PRICE_DISPLAY[currentLang].folio.main;
-      document.querySelector('[data-price-alt-sku="folio"]').textContent = PRICE_DISPLAY[currentLang].folio.alt;
-      document.querySelector('[data-price-sku="chronicle"]').textContent = PRICE_DISPLAY[currentLang].chronicle.main;
-      document.querySelector('[data-price-alt-sku="chronicle"]').textContent = PRICE_DISPLAY[currentLang].chronicle.alt;
-      document.querySelector('[data-price-sku="bundle"]').textContent = PRICE_DISPLAY[currentLang].bundle.main;
-      document.querySelector('[data-price-strike="bundle"]').textContent = PRICE_DISPLAY[currentLang].bundle.strike;
+      // Update currency emphasis (match live checkout currency)
+      const hasMbdAny = ['folio', 'chronicle', 'bundle'].some((k) => CHECKOUT_LINKS[k] && CHECKOUT_LINKS[k].mianbaoduo && CHECKOUT_LINKS[k].mianbaoduo.trim());
+      const priceSet = currentLang === 'zh' && hasMbdAny
+        ? PRICE_DISPLAY.zh
+        : {
+            folio: { main: '$12', alt: currentLang === 'zh' ? 'Gumroad / USDT · 一次买断' : 'Card · PayPal · USDT' },
+            chronicle: { main: '$9.90', alt: currentLang === 'zh' ? 'Gumroad / USDT · 一次买断' : 'Card · PayPal · USDT' },
+            bundle: { main: '$16', strike: '$21.90' }
+          };
+      document.querySelector('[data-price-sku="folio"]').textContent = priceSet.folio.main;
+      document.querySelector('[data-price-alt-sku="folio"]').textContent = priceSet.folio.alt;
+      document.querySelector('[data-price-sku="chronicle"]').textContent = priceSet.chronicle.main;
+      document.querySelector('[data-price-alt-sku="chronicle"]').textContent = priceSet.chronicle.alt;
+      document.querySelector('[data-price-sku="bundle"]').textContent = priceSet.bundle.main;
+      document.querySelector('[data-price-strike="bundle"]').textContent = priceSet.bundle.strike;
 
-      // Map primary & secondary channels per language
-      document.querySelectorAll('[data-checkout-primary="true"]').forEach((btn) => {
-        btn.dataset.checkoutChannel = currentLang === 'zh' ? 'mianbaoduo' : 'creem';
-      });
-      // Swap secondary button channel between mianbaoduo and creem
-      const secMap = {
-        folio: currentLang === 'zh' ? 'creem' : 'mianbaoduo',
-        chronicle: currentLang === 'zh' ? 'creem' : 'mianbaoduo',
-        bundle: currentLang === 'zh' ? 'creem' : 'mianbaoduo'
+      // Map primary & optional secondary channels cleanly (never show dead buttons)
+      const mbdKeyMap = {
+        folio: 'buyFolioPrimaryMbd',
+        bundle: 'buyBundlePrimaryMbd',
+        chronicle: 'buyChroniclePrimaryMbd'
       };
-      document.querySelectorAll('[data-i18n^="btnMbd"]').forEach((btn) => {
+      document.querySelectorAll('[data-checkout-primary="true"]').forEach((btn) => {
         const sku = btn.dataset.checkoutSku;
-        if (secMap[sku]) btn.dataset.checkoutChannel = secMap[sku];
+        const hasMbd = Boolean(CHECKOUT_LINKS[sku] && CHECKOUT_LINKS[sku].mianbaoduo && CHECKOUT_LINKS[sku].mianbaoduo.trim());
+        if (currentLang === 'zh' && hasMbd) {
+          btn.dataset.checkoutChannel = 'mianbaoduo';
+          btn.textContent = I18N.zh[mbdKeyMap[sku]] || btn.textContent;
+        } else {
+          btn.dataset.checkoutChannel = 'gumroad';
+        }
+      });
+      document.querySelectorAll('[data-optional-channel="mianbaoduo"]').forEach((btn) => {
+        const sku = btn.dataset.checkoutSku;
+        const hasMbd = Boolean(CHECKOUT_LINKS[sku] && CHECKOUT_LINKS[sku].mianbaoduo && CHECKOUT_LINKS[sku].mianbaoduo.trim());
+        const subrow = btn.closest('.checkout-subrow');
+        if (hasMbd) {
+          btn.style.display = '';
+          btn.dataset.checkoutChannel = currentLang === 'zh' ? 'gumroad' : 'mianbaoduo';
+          if (subrow) subrow.classList.remove('single');
+        } else {
+          btn.style.display = 'none';
+          if (subrow) subrow.classList.add('single');
+        }
       });
 
       updateSpeakerNotes();
@@ -2087,7 +2120,7 @@
     document.querySelectorAll('[data-checkout-sku]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sku = btn.dataset.checkoutSku;
-        const channel = btn.dataset.checkoutChannel || (currentLang === 'zh' ? 'mianbaoduo' : 'creem');
+        const channel = btn.dataset.checkoutChannel || 'gumroad';
         const url = CHECKOUT_LINKS[sku] && CHECKOUT_LINKS[sku][channel];
         if (url && /^https?:\/\//i.test(url.trim())) {
           window.open(url.trim(), '_blank', 'noopener,noreferrer');
